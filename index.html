@@ -549,6 +549,7 @@
     window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
     plausible.init()
   </script>
+  <script src="/javascripts/chatwoot-guard.js"></script>
   <script>
   (function(d,t) {
     var BASE_URL="https://sentinel.troysk.com";
@@ -557,10 +558,15 @@
     g.async = true;
     s.parentNode.insertBefore(g,s);
     g.onload=function(){
-      window.chatwootSDK.run({
-        websiteToken: 'jAejztLxA7W1vjgvJJhorAzz',
-        baseUrl: BASE_URL
-      })
+      // The SDK registers a resize listener that assumes its iframe is
+      // mounted. Guard only that listener so a detached iframe can't surface
+      // a third-party TypeError to Sentry (see javascripts/chatwoot-guard.js).
+      window.runWithGuardedResizeListener(function() {
+        window.chatwootSDK.run({
+          websiteToken: 'jAejztLxA7W1vjgvJJhorAzz',
+          baseUrl: BASE_URL
+        })
+      });
     }
   })(document,"script");
 </script>
