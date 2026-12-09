@@ -9,5 +9,4 @@
   <g fill="#FFFFFF" opacity="0.8"><circle cx="220" cy="180" r="6"/><circle cx="980" cy="160" r="7"/><circle cx="360" cy="420" r="5"/><circle cx="850" cy="460" r="5"/></g>
   <path d="M300 220q12-10 24 0q12-10 24 0" fill="none" stroke="#5C8F4C" stroke-width="4" opacity="0.5"/>
   <path d="M880 280q10-9 20 0q10-9 20 0" fill="none" stroke="#5C8F4C" stroke-width="4" opacity="0.4"/>
-  <path d="M480 132l3.15 14.4 14.4 3.15 -14.4 3.15 -3.15 14.4z" fill="#FFFFFF"/>
 </svg>

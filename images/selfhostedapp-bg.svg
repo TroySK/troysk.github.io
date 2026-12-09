@@ -9,7 +9,8 @@
   </g>
   <g fill="#7FD1C8"><circle cx="120" cy="220" r="8"/><circle cx="520" cy="310" r="8"/><circle cx="300" cy="120" r="8"/><circle cx="480" cy="240" r="8"/><circle cx="420" cy="480" r="8"/><circle cx="620" cy="400" r="8"/></g>
   <g fill="#FFC857"><circle cx="220" cy="340" r="6"/><circle cx="560" cy="180" r="6"/></g>
-  <path d="M0 700c300-36 640 16 940-6 120-9 210-5 260 2v104H0z" fill="#081A2E" opacity="0.9"/>
+  <path d="M0 706h1200" stroke="#7FD1C8" stroke-width="4" opacity="0.35"/>
+  <g stroke="#7FD1C8" stroke-width="5" opacity="0.3"><path d="M120 740h180M420 756h260M760 738h200"/></g>
+  <g fill="#7FD1C8" opacity="0.5"><circle cx="210" cy="740" r="5"/><circle cx="550" cy="756" r="5"/><circle cx="860" cy="738" r="5"/></g>
   <circle cx="160" cy="140" r="34" fill="none" stroke="#FFC857" stroke-width="8"/><circle cx="160" cy="140" r="10" fill="#FFC857"/>
-  <path d="M700 128l3.8499999999999996 17.6 17.6 3.8499999999999996 -17.6 3.8499999999999996 -3.8499999999999996 17.6z" fill="#FFC857"/>
 </svg>

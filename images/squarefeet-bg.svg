@@ -12,6 +12,6 @@
   </g>
   <circle cx="200" cy="180" r="60" fill="none" stroke="#FFFFFF" stroke-width="5" opacity="0.5"/>
   <path d="M200 120v120M140 180h120" stroke="#FFFFFF" stroke-width="4" opacity="0.4"/>
-  <path d="M0 730c300-30 640 12 940-4 120-6 210-3 260 2v72H0z" fill="#12365E" opacity="0.8"/>
-  <path d="M480 148l3.8499999999999996 17.6 17.6 3.8499999999999996 -17.6 3.8499999999999996 -3.8499999999999996 17.6z" fill="#FFC857"/>
+  <rect x="28" y="28" width="1144" height="744" fill="none" stroke="#FFFFFF" stroke-width="5" opacity="0.45"/>
+  <g stroke="#FFFFFF" stroke-width="5" opacity="0.7"><path d="M28 52h44M1128 52h44M28 748h44M1128 748h44"/></g>
 </svg>
