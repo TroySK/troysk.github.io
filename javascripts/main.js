@@ -85,6 +85,7 @@ observer.check('Hii', 10000).then(function() {
     .to(".slide-5 .callout:nth-of-type(4)", 8, { opacity: 1, left: '6%' }, '=12')
 
     .to(".slide-5", 8, { opacity: 0, display: 'none' }, '=32')
+    .addLabel('ch-projects')
     .to(".slide-6", 8, { opacity: 1, display: 'flex' }, '-=8')
 
     .fromTo(".slide-6 .intro-sun", 12, { y: 140, opacity: 0 }, { y: 0, opacity: 1 })
@@ -272,6 +273,7 @@ observer.check('Hii', 10000).then(function() {
 
     .to(".slide-19", 8, { opacity: 0, display: 'none' }, '=32')
 
+    .addLabel('ch-career')
     .to(".slide-20", 8, { opacity: 1, display: 'flex' }, '-=8')
 
     .fromTo(".slide-20 .jaunt-phone", 10, { opacity: 0, y: 90, rotation: 4 }, { opacity: 1, y: 0, rotation: 0 })
@@ -376,6 +378,7 @@ observer.check('Hii', 10000).then(function() {
     .to(".slide-29 .callout:nth-of-type(3)", 8, { opacity: 1, left: '4%' })
 
     .to(".slide-29", 8, { opacity: 0, display: 'none' }, '=32')
+    .addLabel('ch-education')
     .to(".slide-30", 8, { opacity: 1, display: 'flex' }, '-=8')
 
     .fromTo(".slide-30 img:nth-of-type(2)", 16, { top: '-48%', opacity: 0, rotationY: 0 }, { top: '2%', opacity: 1, rotationY: 360, ease: 'none' })
@@ -401,6 +404,7 @@ observer.check('Hii', 10000).then(function() {
     .to(".slide-32 img:nth-of-type(2)", 16, { top: '-100%', opacity: 0 }, '=16')
 
     .to(".slide-32", 8, { opacity: 0, display: 'none' }, '=32')
+    .addLabel('ch-contact')
     .to(".slide-33", 8, { opacity: 1, display: 'flex' }, '-=8')
 
     .to(".slide-33 .card", 8, { transform: 'perspective(400px)', opacity: 1 })
@@ -408,7 +412,7 @@ observer.check('Hii', 10000).then(function() {
     .to(".slide-33 .callout:nth-of-type(2)", 8, { opacity: 1, left: '6%' })
     .to(".slide-33 .callout:nth-of-type(3)", 8, { opacity: 1, left: '6%' });
 
-  new ScrollMagic.Scene({
+  var scene = new ScrollMagic.Scene({
     triggerElement: ".container-perspective",
     triggerHook: "onLeave",
     duration: "13200%"
@@ -416,6 +420,44 @@ observer.check('Hii', 10000).then(function() {
   .setPin(".container-perspective")
   .setTween(animation)
   .addTo(controller);
+
+  var progressBar = document.getElementById('resumeProgressBar');
+  var chapterLabel = document.getElementById('resumeChapterLabel');
+  var chapterButtons = document.querySelectorAll('.resume-nav button');
+  var chapters = [
+    { at: 0, name: 'Introduction', key: 'start' },
+    { label: 'ch-projects', name: '2026 Projects' },
+    { label: 'ch-career', name: 'Career History' },
+    { label: 'ch-education', name: 'Education' },
+    { label: 'ch-contact', name: 'Contact' }
+  ];
+  chapters.forEach(function(ch) {
+    ch.frac = ch.label ? animation.getLabelTime(ch.label) / animation.duration() : 0;
+  });
+  function setChapter(p) {
+    var current = chapters[0];
+    chapters.forEach(function(ch) { if (p >= ch.frac) current = ch; });
+    if (chapterLabel && chapterLabel.textContent !== current.name) chapterLabel.textContent = current.name;
+    chapterButtons.forEach(function(btn) {
+      btn.classList.toggle('active', btn.dataset.chapter === current.key || btn.dataset.chapter === current.label);
+    });
+  }
+  scene.on('progress', function(e) {
+    if (progressBar) progressBar.style.transform = 'scaleX(' + e.progress + ')';
+    setChapter(e.progress);
+  });
+  setChapter(0);
+  chapterButtons.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var key = btn.dataset.chapter;
+      if (key === 'start') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+      var t = animation.getLabelTime(key);
+      if (t == null) return;
+      var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      var y = scene.scrollOffset() + ((t + 30) / animation.duration()) * maxScroll;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    });
+  });
 
   var contacts = document.getElementsByClassName("contact");
   for (var i = 0; i < contacts.length; i++) {
