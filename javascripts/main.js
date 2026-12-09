@@ -96,6 +96,20 @@ observer.check('Hii', 10000).then(function() {
     .to(".slide-6 .callout:nth-of-type(3)", 8, { opacity: 1, left: '3%' })
 
     .to(".slide-6", 8, { opacity: 0, display: 'none' }, '=32')
+    .to(".slide-7", 8, { opacity: 1, display: 'flex' }, '-=8')
+
+    .fromTo(".slide-7 .proj-browser", 10, { opacity: 0, y: 90, rotation: 2 }, { opacity: 1, y: 0, rotation: 0 })
+    .fromTo(".slide-7 .proj-month", 6, { opacity: 0, x: -30 }, { opacity: 1, x: 0 }, '-=6')
+    .to(".slide-7 .callout:nth-of-type(1)", 8, { opacity: 1, left: '6%' })
+    .fromTo(".slide-7 .proj-motif", 10, { opacity: 0, scale: 0.6, rotation: -8, transformOrigin: '50% 50%' }, { opacity: 1, scale: 1, rotation: 3, ease: 'back.out(1.7)' })
+    .to(".slide-7 .callout:nth-of-type(2)", 8, { opacity: 1, left: '5%' })
+    .to(".slide-7 .proj-shot", 16, { y: -36, ease: 'none' }, '-=6')
+    .to(".slide-7 .callout:nth-of-type(3)", 8, { opacity: 1, left: '4%' })
+    .to(".slide-7 .callout:nth-of-type(4)", 8, { opacity: 1, left: '4%' })
+    .to(".slide-7 .proj-motif", 10, { rotation: -3, y: -16 })
+    .to(".slide-7 .proj-browser", 10, { rotation: -1, y: -10 })
+
+    .to(".slide-7", 8, { opacity: 0, display: 'none' }, '=32')
     .to(".slide-19", 8, { opacity: 1, display: 'flex' }, '-=8')
 
     .fromTo(".slide-19 .jaunt-phone", 10, { opacity: 0, y: 90, rotation: 4 }, { opacity: 1, y: 0, rotation: 0 })
@@ -235,7 +249,7 @@ observer.check('Hii', 10000).then(function() {
   new ScrollMagic.Scene({
     triggerElement: ".container-perspective",
     triggerHook: "onLeave",
-    duration: "8000%"
+    duration: "8400%"
   })
   .setPin(".container-perspective")
   .setTween(animation)
