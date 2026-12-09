@@ -22,7 +22,7 @@ body.fonts-loaded {
   background-color: #CED2F3;
 }
 .slide-5 .dot, .slide-6 {
-  background-color: #C9DBF5;
+  background-color: #EBCBEF;
 }
 .slide-6 .dot, .slide-7 {
   background-color: #F6CBD9;
@@ -61,51 +61,54 @@ body.fonts-loaded {
   background-color: #C9DBF5;
 }
 .slide-18 .dot, .slide-19 {
-  background-color: #C5DEF6;
+  background-color: #BFD8F8;
 }
 .slide-19 .dot, .slide-20 {
-  background-color: #C2E4F4;
+  background-color: #C5DEF6;
 }
 .slide-20 .dot, .slide-21 {
-  background-color: #CDE3F4;
+  background-color: #C2E4F4;
 }
 .slide-21 .dot, .slide-22 {
-  background-color: #CDEEF2;
+  background-color: #CDE3F4;
 }
 .slide-22 .dot, .slide-23 {
-  background-color: #D0F1ED;
+  background-color: #CDEEF2;
 }
 .slide-23 .dot, .slide-24 {
-  background-color: #D1F0E4;
+  background-color: #D0F1ED;
 }
 .slide-24 .dot, .slide-25 {
   background-color: #D1F0E4;
 }
-.slide-25 {
+.slide-25 .dot, .slide-26 {
+  background-color: #D1F0E4;
+}
+.slide-26 {
   background-image: url('/images/linkedin-bg.svg');
   background-size: contain;
   background-position: top;
   background-repeat: no-repeat;
 }
-.slide-25 .dot, .slide-26 {
+.slide-26 .dot, .slide-27 {
   background-color: #CDEED2;
 }
-.slide-26 .dot, .slide-27 {
+.slide-27 .dot, .slide-28 {
   background-color: #DBEECD;
 }
-.slide-27 .dot, .slide-28 {
+.slide-28 .dot, .slide-29 {
   background-color: #ECF1D0;
 }
-.slide-28 .dot, .slide-29 {
+.slide-29 .dot, .slide-30 {
   background-color: #F4EECD;
 }
-.slide-29 .dot, .slide-30 {
+.slide-30 .dot, .slide-31 {
   background-color: #F4E6CD;
 }
-.slide-30 .dot, .slide-31 {
+.slide-31 .dot, .slide-32 {
   background-color: #F6DECB;
 }
-.slide-31 .dot, .slide-32 {
+.slide-32 .dot, .slide-33 {
   background-color: #F6D1CB;
 }
 .card {
@@ -541,7 +544,7 @@ body.fonts-loaded {
   }
 }
 @media (min-width: 960px) {
-  .slide-25 {
+  .slide-26 {
     background-size: cover;
   }
 }

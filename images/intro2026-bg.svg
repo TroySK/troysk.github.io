@@ -1,0 +1,40 @@
+<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23235E"/><stop offset="0.38" stop-color="#5B4B9E"/><stop offset="0.62" stop-color="#B565A7"/><stop offset="0.82" stop-color="#F2784B"/><stop offset="1" stop-color="#FFC857"/></linearGradient>
+    <radialGradient id="horizonGlow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFE9A8" stop-opacity="0.85"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient>
+    <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A3A7A"/><stop offset="1" stop-color="#23235E"/></linearGradient>
+    <linearGradient id="hillNear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#23235E"/><stop offset="1" stop-color="#0E0E38"/></linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#dawn)"/>
+  <!-- stars fading at the top -->
+  <g fill="#FFFFFF">
+    <circle cx="90" cy="60" r="3"/><circle cx="240" cy="120" r="2.4"/><circle cx="430" cy="50" r="3"/><circle cx="610" cy="90" r="2.2"/><circle cx="760" cy="44" r="3"/><circle cx="920" cy="110" r="2.4"/><circle cx="1060" cy="60" r="3"/><circle cx="180" cy="200" r="2"/><circle cx="520" cy="170" r="2"/><circle cx="840" cy="190" r="2.2"/><circle cx="1140" cy="200" r="2"/>
+    <path d="M330 84l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path d="M980 150l2.5 8 8 2.5-8 2.5-2.5 8-2.5-8-8-2.5 8-2.5z"/>
+  </g>
+  <!-- AI constellation nodes -->
+  <g stroke="#9FD8FF" stroke-width="2.5" opacity="0.75">
+    <path d="M860 90l70 44 52-22 64 40M930 134l10 62M982 112l-30 84"/>
+  </g>
+  <g fill="#9FD8FF">
+    <circle cx="860" cy="90" r="6"/><circle cx="930" cy="134" r="7"/><circle cx="982" cy="112" r="6"/><circle cx="1046" cy="152" r="7"/><circle cx="940" cy="196" r="5"/><circle cx="952" cy="196" r="5"/>
+  </g>
+  <circle cx="928" cy="132" r="16" fill="none" stroke="#9FD8FF" stroke-width="3" opacity="0.6"/>
+  <!-- horizon glow + far hills -->
+  <ellipse cx="760" cy="620" rx="430" ry="170" fill="url(#horizonGlow)"/>
+  <path d="M0 620c180-70 340-30 520-70 220-48 420-20 680 30v220H0z" fill="url(#hillFar)"/>
+  <path d="M0 690c240-60 460 20 700-16 200-30 360-14 500 6v120H0z" fill="url(#hillNear)"/>
+  <!-- distant launch silhouette -->
+  <g fill="#0E0E38">
+    <path d="M1010 640l14-64h10l14 64z"/>
+    <rect x="1002" y="636" width="54" height="10" rx="4"/>
+    <path d="M940 646h180l-8-14H948z" opacity="0.85"/>
+  </g>
+  <circle cx="1029" cy="566" r="5" fill="#FF5A5F"/>
+  <circle cx="1029" cy="566" r="11" fill="none" stroke="#FF5A5F" stroke-width="3" opacity="0.55"/>
+  <!-- sparkles -->
+  <g fill="#FFE9A8">
+    <path d="M180 300l7 17 17 7-17 7-7 17-7-17-17-7 17-7z"/>
+    <path d="M1090 300l6 15 15 6-15 6-6 15-6-15-15-6 15-6z"/>
+    <path d="M640 220l5 13 13 5-13 5-5 13-5-13-13-5 13-5z"/>
+  </g>
+</svg>
