@@ -486,6 +486,10 @@ body.fonts-loaded {
   opacity: 0;
 }
 .proj-motif { z-index: 3; }
+.callouts-r .callout {
+  left: auto;
+  right: -20rem;
+}
 /* --- 2026 project slides: phone / tablet frames --- */
 .proj-frame { position: absolute; z-index: 4; opacity: 0; }
 .proj-phone {
