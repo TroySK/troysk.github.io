@@ -1,22 +1,12 @@
 <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round">
-  <defs><linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.85"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0.4"/></linearGradient>
-  <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.55"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient></defs>
-  <circle cx="880" cy="330" r="380" fill="url(#halo)"/>
-  <circle cx="180" cy="120" r="90" fill="#FFFFFF" opacity="0.35"/>
-  <circle cx="1020" cy="620" r="130" fill="#FFFFFF" opacity="0.3"/>
-  <g>
-    <ellipse cx="240" cy="150" rx="86" ry="28" fill="#EAF2FA"/><ellipse cx="240" cy="140" rx="86" ry="28" fill="#FFFFFF"/>
-    <ellipse cx="296" cy="124" rx="48" ry="22" fill="#FFFFFF"/>
-    <ellipse cx="1080" cy="170" rx="64" ry="21" fill="#EAF2FA"/><ellipse cx="1080" cy="161" rx="64" ry="21" fill="#FFFFFF"/>
-  </g>
-  <path d="M0 648c260-54 540 24 800-8 170-21 300-10 400 8v152H0z" fill="url(#hill)"/>
-  <g fill="#F0563F">
-    <circle cx="120" cy="300" r="9"/><circle cx="340" cy="240" r="7"/><circle cx="90" cy="470" r="7"/><circle cx="420" cy="430" r="8"/>
-    <circle cx="1080" cy="420" r="9"/><circle cx="640" cy="150" r="7"/><circle cx="1140" cy="280" r="6"/>
-  </g>
-  <g fill="#FFC857"><path d="M300 336l4.199999999999999 19.200000000000003 19.200000000000003 4.199999999999999 -19.200000000000003 4.199999999999999 -4.199999999999999 19.200000000000003z" fill="#FFC857"/><path d="M1050 100l3.5 16.0 16.0 3.5 -16.0 3.5 -3.5 16.0z" fill="#FFC857"/><path d="M560 542l3.15 14.4 14.4 3.15 -14.4 3.15 -3.15 14.4z" fill="#FFC857"/></g>
-  <g fill="#F2A7C3"><path d="M160 540l3.5 16.0 16.0 3.5 -16.0 3.5 -3.5 16.0z" fill="#FFC857"/><circle cx="480" cy="120" r="8"/></g>
-  <g fill="#12365E" opacity="0.5"><circle cx="220" cy="410" r="5"/><circle cx="700" cy="300" r="5"/><circle cx="980" cy="520" r="6"/></g>
-  <path d="M620 140q12-10 24 0q12-10 24 0" fill="none" stroke="#12365E" stroke-width="4" opacity="0.4"/>
-  <path d="M700 110q10-9 20 0q10-9 20 0" fill="none" stroke="#12365E" stroke-width="3.5" opacity="0.35"/>
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0563F"/><stop offset="0.45" stop-color="#F2784B"/><stop offset="0.75" stop-color="#F2A7C3"/><stop offset="1" stop-color="#FFE3D3"/></linearGradient>
+  <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFE9A8"/><stop offset="1" stop-color="#FFC857" stop-opacity="0.4"/></radialGradient></defs>
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <circle cx="600" cy="430" r="300" fill="url(#sun)"/>
+  <circle cx="600" cy="430" r="120" fill="#FFD97A"/>
+  <circle cx="560" cy="390" r="34" fill="#FFFFFF" opacity="0.45"/>
+  <circle cx="340" cy="200" r="26" fill="#FFFFFF" opacity="0.22"/><circle cx="760" cy="300" r="18" fill="#FFFFFF" opacity="0.22"/><circle cx="150" cy="420" r="14" fill="#FFFFFF" opacity="0.22"/><circle cx="1050" cy="480" r="22" fill="#FFFFFF" opacity="0.22"/><circle cx="620" cy="120" r="12" fill="#FFFFFF" opacity="0.22"/><g transform="translate(180 180) scale(1.2)" opacity="0.5"><path d="M0 34C-22 18-32 6-32-8c0-13 9-22 20-22 6 0 11 3 14 7 3-4 8-7 14-7 10 0 18 8 18 21 0 13-8 26-30 41z" fill="#FFFFFF"/></g><g transform="translate(1020 150) scale(1.5)" opacity="0.5"><path d="M0 34C-22 18-32 6-32-8c0-13 9-22 20-22 6 0 11 3 14 7 3-4 8-7 14-7 10 0 18 8 18 21 0 13-8 26-30 41z" fill="#FFFFFF"/></g><g transform="translate(880 640) scale(1.1)" opacity="0.5"><path d="M0 34C-22 18-32 6-32-8c0-13 9-22 20-22 6 0 11 3 14 7 3-4 8-7 14-7 10 0 18 8 18 21 0 13-8 26-30 41z" fill="#FFFFFF"/></g><g transform="translate(250 620) scale(0.9)" opacity="0.5"><path d="M0 34C-22 18-32 6-32-8c0-13 9-22 20-22 6 0 11 3 14 7 3-4 8-7 14-7 10 0 18 8 18 21 0 13-8 26-30 41z" fill="#FFFFFF"/></g><g transform="translate(560 90) scale(0.8)" opacity="0.5"><path d="M0 34C-22 18-32 6-32-8c0-13 9-22 20-22 6 0 11 3 14 7 3-4 8-7 14-7 10 0 18 8 18 21 0 13-8 26-30 41z" fill="#FFFFFF"/></g>
+  <path d="M0 640c280-50 560 20 840-10 150-16 270-8 360 6v164H0z" fill="#FFF1E0" opacity="0.9"/>
+  <path d="M0 710c300-44 620 16 920-8 120-10 210-6 280 2v96H0z" fill="#FFFFFF" opacity="0.75"/>
+  <path d="M420 158l3.8499999999999996 17.6 17.6 3.8499999999999996 -17.6 3.8499999999999996 -3.8499999999999996 17.6z" fill="#FFFFFF"/><path d="M830 222l3.15 14.4 14.4 3.15 -14.4 3.15 -3.15 14.4z" fill="#FFE9A8"/>
 </svg>
