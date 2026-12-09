@@ -523,6 +523,37 @@ observer.check('Hii', 10000).then(function() {
     });
   });
 
+  {
+    var depthFired = {};
+    function checkDepth() {
+      if (!window.plausible) return;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      if (max <= 0) return;
+      var p = window.scrollY / max;
+      [0.25, 0.5, 0.75, 0.99].forEach(function(t) {
+        var key = Math.round(t * 100);
+        if (p >= t && !depthFired[key]) {
+          depthFired[key] = true;
+          window.plausible('Scroll Depth', { props: { depth: key + '%' } });
+        }
+      });
+    }
+    window.addEventListener('scroll', checkDepth, { passive: true });
+    document.querySelectorAll('.callouts a').forEach(function(a) {
+      a.addEventListener('click', function() {
+        if (!window.plausible) return;
+        var href = a.getAttribute('href') || '';
+        if (href.indexOf('Resume.pdf') > -1) {
+          window.plausible('PDF Download', { props: { file: 'Resume.pdf' } });
+          return;
+        }
+        if (!/^https?:\/\//.test(href)) return;
+        if (/sharer|intent\/tweet|shareArticle/.test(href)) return;
+        try { window.plausible('Project Click', { props: { project: new URL(href).hostname } }); } catch (e) {}
+      });
+    });
+  }
+
   var contacts = document.getElementsByClassName("contact");
   for (var i = 0; i < contacts.length; i++) {
     contacts[i].addEventListener("mouseover", function(event) {
