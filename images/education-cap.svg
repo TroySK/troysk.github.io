@@ -1,0 +1,42 @@
+<svg viewBox="0 0 620 380" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="boardTop" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3E6EA6"/><stop offset="0.55" stop-color="#1B4A73"/><stop offset="1" stop-color="#12365E"/></linearGradient>
+    <linearGradient id="capBand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B3350"/><stop offset="1" stop-color="#0B243F"/></linearGradient>
+    <radialGradient id="btn" cx="0.35" cy="0.3" r="0.9"><stop offset="0" stop-color="#FFE9A8"/><stop offset="1" stop-color="#E8A93D"/></radialGradient>
+    <linearGradient id="tassel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD97A"/><stop offset="1" stop-color="#E8A93D"/></linearGradient>
+  </defs>
+  <!-- board thickness (offset underlay) -->
+  <path d="M310 74L590 204 310 334 30 204z" fill="#0B243F" transform="translate(0,16)"/>
+  <!-- board top with facet shading -->
+  <path d="M310 60L590 190 310 320 30 190z" fill="url(#boardTop)"/>
+  <path d="M310 60L590 190 310 190z" fill="#FFFFFF" opacity="0.1"/>
+  <path d="M310 60L30 190 310 190z" fill="#FFFFFF" opacity="0.22"/>
+  <path d="M30 190L310 320 310 190z" fill="#0B243F" opacity="0.18"/>
+  <path d="M590 190L310 320 310 190z" fill="#0B243F" opacity="0.3"/>
+  <path d="M310 60L590 190 310 320 30 190z" fill="none" stroke="#0B243F" stroke-width="5"/>
+  <path d="M60 182L290 82" stroke="#FFFFFF" stroke-width="10" opacity="0.18"/>
+  <!-- cap underside band -->
+  <path d="M172 248v68c0 36 62 60 138 60s138-24 138-60v-68L310 318z" fill="url(#capBand)"/>
+  <path d="M172 248v68c0 36 62 60 138 60v-58c-62 0-112-20-138-70z" fill="#FFFFFF" opacity="0.09"/>
+  <path d="M172 248v68c0 36 62 60 138 60s138-24 138-60v-68L310 318z" fill="none" stroke="#081A2E" stroke-width="4"/>
+  <!-- centre button -->
+  <circle cx="310" cy="190" r="19" fill="url(#btn)"/>
+  <circle cx="304" cy="183" r="6" fill="#FFFFFF" opacity="0.65"/>
+  <!-- tassel cord -->
+  <path d="M310 190c92 18 174 12 242-6" fill="none" stroke="#B97E1E" stroke-width="12"/>
+  <path d="M310 190c92 18 174 12 242-6" fill="none" stroke="#FFC857" stroke-width="7"/>
+  <path d="M552 184v62" stroke="#B97E1E" stroke-width="11"/>
+  <path d="M552 184v62" stroke="#FFC857" stroke-width="6"/>
+  <!-- tassel head + strands -->
+  <rect x="554" y="240" width="46" height="64" rx="17" fill="#0B243F" opacity="0.25" transform="translate(2,4)"/>
+  <rect x="528" y="238" width="48" height="64" rx="17" fill="url(#tassel)"/>
+  <rect x="528" y="238" width="48" height="64" rx="17" fill="none" stroke="#B97E1E" stroke-width="4"/>
+  <path d="M528 256h48M528 274h48M528 292h48" stroke="#B97E1E" stroke-width="4" opacity="0.65"/>
+  <path d="M540 244v52M552 242v56M564 244v52" stroke="#FFFFFF" stroke-width="4" opacity="0.4"/>
+  <!-- sparkles -->
+  <g fill="#F26D5B"><path d="M90 66l8 19 19 8-19 8-8 19-8-19-19-8 19-8z"/></g>
+  <path d="M90 66l8 19 19 8-12 5-15-10z" fill="#C23B2A" opacity="0.6"/>
+  <g fill="#FFC857"><path d="M520 322l6 15 15 6-15 6-6 15-6-15-15-6 15-6z"/></g>
+  <circle cx="140" cy="332" r="10" fill="#2AA5A0"/><circle cx="136" cy="328" r="3.5" fill="#FFFFFF" opacity="0.6"/>
+  <circle cx="470" cy="66" r="7" fill="#F2A7C3"/>
+</svg>

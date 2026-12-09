@@ -22,40 +22,55 @@ body.fonts-loaded {
   background-color: #CED2F3;
 }
 .slide-5 .dot, .slide-6 {
-  background-color: #CDE3F4;
+  background-color: #C9DBF5;
 }
 .slide-6 .dot, .slide-7 {
-  background-color: #CEEDF3;
+  background-color: #C5DEF6;
 }
 .slide-7 .dot, .slide-8 {
-  background-color: #D0F1ED;
+  background-color: #C2E4F4;
 }
 .slide-8 .dot, .slide-9 {
+  background-color: #CDE3F4;
+}
+.slide-9 .dot, .slide-10 {
+  background-color: #CDEEF2;
+}
+.slide-10 .dot, .slide-11 {
+  background-color: #D0F1ED;
+}
+.slide-11 .dot, .slide-12 {
   background-color: #D1F0E4;
 }
-.slide-9 {
+.slide-12 .dot, .slide-13 {
+  background-color: #D1F0E4;
+}
+.slide-13 {
   background-image: url('/images/linkedin-bg.svg');
   background-size: contain;
   background-position: top;
   background-repeat: no-repeat;
 }
-.slide-9 .dot, .slide-10 {
+.slide-13 .dot, .slide-14 {
   background-color: #CDEED2;
 }
-.slide-10 .dot, .slide-11 {
+.slide-14 .dot, .slide-15 {
   background-color: #DBEECD;
 }
-.slide-11 .dot, .slide-12 {
+.slide-15 .dot, .slide-16 {
   background-color: #ECF1D0;
 }
-.slide-12 .dot, .slide-13 {
+.slide-16 .dot, .slide-17 {
   background-color: #F4EECD;
 }
-.slide-13 .dot, .slide-14 {
+.slide-17 .dot, .slide-18 {
   background-color: #F4E6CD;
 }
-.slide-14 .dot, .slide-15 {
+.slide-18 .dot, .slide-19 {
   background-color: #F6DECB;
+}
+.slide-19 .dot, .slide-20 {
+  background-color: #F6D1CB;
 }
 .card {
   background: url(/images/contact-card-bg.jpg);
@@ -170,8 +185,221 @@ body.fonts-loaded {
 .callouts .thought a {
   color: #000;
 }
+/* --- new slides: widgets (toolkit orbit, jaunt phone, ipinfo chart, client chips) --- */
+.toolkit-orbit {
+  position: absolute;
+  right: 1%;
+  top: 9%;
+  width: 47rem;
+  height: auto;
+  z-index: 4;
+  opacity: 0;
+  overflow: visible;
+}
+.tk-badge text {
+  font-family: 'komika_displayregular', Roboto, Arial, sans-serif;
+}
+.jaunt-phone {
+  position: absolute;
+  right: 5%;
+  top: 6%;
+  width: 17.5rem;
+  height: 33rem;
+  background: #10243e;
+  border-radius: 2.4rem;
+  box-shadow: 0 1.5rem 3rem rgba(11, 36, 63, 0.35);
+  z-index: 5;
+  opacity: 0;
+}
+.jaunt-phone:before {
+  content: '';
+  position: absolute;
+  top: 0.7rem;
+  left: 50%;
+  margin-left: -2.2rem;
+  width: 4.4rem;
+  height: 1.1rem;
+  border-radius: 0.6rem;
+  background: #2a4a6b;
+  z-index: 8;
+}
+.jp-card {
+  position: absolute;
+  top: 2.6rem;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 0.9rem;
+  border-radius: 1.5rem;
+  padding: 1.6rem 1.3rem;
+  color: #10243e;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: column;
+  -ms-flex-direction: column;
+  flex-direction: column;
+}
+.jp-card h3 {
+  font-size: 2.1rem;
+  margin: 0 0 0.6rem;
+}
+.jp-card p {
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  margin: 0;
+}
+.jp-card .jp-art {
+  margin-top: auto;
+  font-size: 3rem;
+}
+.jp-card-1 { background: linear-gradient(160deg, #F6D1CB, #F2A7C3); z-index: 4; }
+.jp-card-2 { background: linear-gradient(160deg, #BFE3DE, #7FD1C8); z-index: 3; }
+.jp-card-3 { background: linear-gradient(160deg, #FFE9A8, #FFC857); z-index: 2; }
+.jp-card-4 { background: linear-gradient(160deg, #DDD0F1, #B9A7E6); z-index: 1; }
+.arr-chart {
+  position: absolute;
+  right: 4%;
+  bottom: 9%;
+  width: 35rem;
+  z-index: 4;
+  opacity: 0;
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 1.25rem;
+  padding: 1.2rem 1.4rem 1rem;
+  box-shadow: 0 1rem 2.5rem rgba(11, 36, 63, 0.18);
+}
+.arr-count {
+  font-size: 3.1rem;
+  color: #12365E;
+  text-align: center;
+  line-height: 1;
+}
+.arr-sub {
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #42607f;
+  margin: 0.35rem 0 1rem;
+}
+.arr-bars {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: end;
+  -webkit-align-items: flex-end;
+  -ms-flex-align: end;
+  align-items: flex-end;
+  -webkit-box-pack: justify;
+  -webkit-justify-content: space-between;
+  -ms-flex-pack: justify;
+  justify-content: space-between;
+  border-bottom: 0.35rem solid #12365E;
+}
+.arr-col {
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+  -webkit-flex-direction: column;
+  -ms-flex-direction: column;
+  flex-direction: column;
+  -webkit-box-align: center;
+  -webkit-align-items: center;
+  -ms-flex-align: center;
+  align-items: center;
+}
+.arr-bar {
+  width: 4.6rem;
+  border-radius: 0.7rem 0.7rem 0 0;
+  background: linear-gradient(180deg, #3FB8AF, #1E7A78);
+}
+.arr-bar.hot { background: linear-gradient(180deg, #FFC857, #F26D5B); }
+.arr-label {
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 0.85rem;
+  color: #12365E;
+  margin-top: 0.5rem;
+  text-align: center;
+}
+.clients-big {
+  position: absolute;
+  left: 12%;
+  top: 34%;
+  font-size: 12rem;
+  line-height: 0.9;
+  color: #12365E;
+  opacity: 0;
+  z-index: 3;
+  text-align: center;
+}
+.clients-big span {
+  display: block;
+  font-size: 1.9rem;
+  letter-spacing: 0.08em;
+}
+.client-grid {
+  position: absolute;
+  right: 2.5%;
+  top: 7%;
+  width: 41rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+  z-index: 4;
+}
+.client-chip {
+  background: #fff;
+  border-radius: 0.75rem;
+  border-top: 0.5rem solid #F26D5B;
+  box-shadow: 0 0.6rem 1.4rem rgba(11, 36, 63, 0.16);
+  padding: 0.85rem 1rem;
+  opacity: 0;
+}
+.client-chip h3 {
+  font-size: 1.3rem;
+  margin: 0 0 0.15rem;
+  color: #12365E;
+}
+.client-chip .metric {
+  font-size: 1.45rem;
+  color: #10243e;
+  line-height: 1.15;
+}
+.client-chip p {
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 0.92rem;
+  line-height: 1.35;
+  color: #42607f;
+  margin: 0.3rem 0 0;
+}
+@media (max-width: 600px) {
+  .client-grid {
+    width: 34rem;
+    top: 25%;
+    right: 1%;
+  }
+  .clients-big {
+    display: none;
+  }
+  .arr-chart {
+    width: 31rem;
+  }
+  .toolkit-orbit {
+    width: 42rem;
+    top: 27%;
+  }
+}
 @media (min-width: 960px) {
-  .slide-9 {
+  .slide-13 {
     background-size: cover;
   }
 }
