@@ -542,6 +542,27 @@ body.fonts-loaded {
     top: 27%;
   }
 }
+/* --- reduced motion: static stacked layout (enabled from main.js) --- */
+.reduced-motion .container-perspective {
+  height: auto;
+  overflow: visible;
+}
+.reduced-motion .container-slides { height: auto; }
+.reduced-motion .slide {
+  position: relative;
+  display: -webkit-box !important;
+  display: -webkit-flex !important;
+  display: -ms-flexbox !important;
+  display: flex !important;
+  opacity: 1 !important;
+  height: auto;
+  min-height: 60vh;
+  overflow: hidden;
+  margin-bottom: 2rem;
+}
+.reduced-motion .resume-progress { display: none; }
+.reduced-motion .card { opacity: 1 !important; transform: none !important; }
+.reduced-motion .callout { opacity: 1 !important; }
 /* --- progress bar + chapter navigation --- */
 .resume-progress {
   position: fixed;

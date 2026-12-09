@@ -11,6 +11,7 @@ observer.check('Hii', 10000).then(function() {
   body.className = body.className + " fonts-loaded";
 });
 (function() {
+  var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var controller = new ScrollMagic.Controller();
 
   var arrProxy = { v: 1.75 };
@@ -413,14 +414,39 @@ observer.check('Hii', 10000).then(function() {
     .to(".slide-33 .callout:nth-of-type(3)", 8, { opacity: 1, left: '6%' })
     .to(".slide-33 .callout:nth-of-type(4)", 8, { opacity: 1, left: '6%' });
 
-  var scene = new ScrollMagic.Scene({
-    triggerElement: ".container-perspective",
-    triggerHook: "onLeave",
-    duration: "13200%"
-  })
-  .setPin(".container-perspective")
-  .setTween(animation)
-  .addTo(controller);
+  function cleanupStatic() {
+    document.querySelectorAll('.slide img, .slide .callout, .slide .proj-frame, .slide .proj-browser, .slide .proj-phone, .slide .proj-tablet, .slide .client-chip, .slide .jp-card, .slide .arr-chart, .slide .toolkit-orbit, .slide .card, .slide .thought, .slide .tk-badge, .slide .tk-core, .slide .arr-bar').forEach(function(el) {
+      el.style.opacity = '1';
+      el.style.transform = 'none';
+      if (el.removeAttribute) el.removeAttribute('transform');
+    });
+    document.querySelectorAll('.slide img').forEach(function(el) {
+      if (el.style.top && el.style.top.indexOf('-') === 0) el.style.top = '0px';
+      if (el.style.left === '100%') el.style.left = '50%';
+      if (el.style.width === '0px' || el.style.width === '0%') el.style.width = '14%';
+    });
+    document.querySelectorAll('.slide .callout').forEach(function(el) {
+      if (el.closest('.callouts-r')) { el.style.left = 'auto'; el.style.right = '4%'; }
+      else if (!el.classList.contains('inverted')) { el.style.left = '6%'; }
+    });
+  }
+
+  var scene = null;
+  if (!reducedMotion) {
+    scene = new ScrollMagic.Scene({
+      triggerElement: ".container-perspective",
+      triggerHook: "onLeave",
+      duration: "13200%"
+    })
+    .setPin(".container-perspective")
+    .setTween(animation)
+    .addTo(controller);
+  } else {
+    document.body.classList.add('reduced-motion');
+    animation.pause();
+    animation.clear();
+    cleanupStatic();
+  }
 
   var progressBar = document.getElementById('resumeProgressBar');
   var chapterLabel = document.getElementById('resumeChapterLabel');
@@ -443,14 +469,51 @@ observer.check('Hii', 10000).then(function() {
       btn.classList.toggle('active', btn.dataset.chapter === current.key || btn.dataset.chapter === current.label);
     });
   }
-  scene.on('progress', function(e) {
-    if (progressBar) progressBar.style.transform = 'scaleX(' + e.progress + ')';
-    setChapter(e.progress);
-  });
-  setChapter(0);
+  var allSlides = document.querySelectorAll('.slide');
+  function syncSlideA11y(activeNum) {
+    allSlides.forEach(function(sl) {
+      var n = +sl.className.match(/slide-(\d+)/)[1];
+      if (n === activeNum) {
+        sl.removeAttribute('aria-hidden');
+        if ('inert' in sl) sl.inert = false;
+      } else {
+        sl.setAttribute('aria-hidden', 'true');
+        if ('inert' in sl) sl.inert = true;
+      }
+    });
+  }
+  function syncFromDom() {
+    var best = null, bestOp = 0;
+    allSlides.forEach(function(sl) {
+      if (getComputedStyle(sl).display === 'none') return;
+      var o = +getComputedStyle(sl).opacity;
+      if (o > bestOp) { bestOp = o; best = sl; }
+    });
+    if (best) syncSlideA11y(+best.className.match(/slide-(\d+)/)[1]);
+  }
+  if (scene) {
+    scene.on('progress', function(e) {
+      if (progressBar) progressBar.style.transform = 'scaleX(' + e.progress + ')';
+      setChapter(e.progress);
+      syncFromDom();
+    });
+    syncSlideA11y(1);
+    setChapter(0);
+  }
   chapterButtons.forEach(function(btn) {
     btn.addEventListener('click', function() {
       var key = btn.dataset.chapter;
+      if (reducedMotion) {
+        var slideMap = { start: 1, 'ch-projects': 6, 'ch-career': 20, 'ch-education': 30, 'ch-contact': 33 };
+        var target = document.querySelector('.slide-' + slideMap[key]);
+        if (target) target.scrollIntoView({ behavior: 'auto' });
+        chapters.forEach(function(ch) {
+          var on = ch.key === key || ch.label === key;
+          if (on && chapterLabel) chapterLabel.textContent = ch.name;
+          chapterButtons.forEach(function(b) { b.classList.toggle('active', b.dataset.chapter === key); });
+        });
+        return;
+      }
       if (key === 'start') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
       var t = animation.getLabelTime(key);
       if (t == null) return;
