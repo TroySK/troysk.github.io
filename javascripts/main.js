@@ -14,7 +14,7 @@ observer.check('Hii', 10000).then(function() {
   var controller = new ScrollMagic.Controller();
 
   var arrProxy = { v: 1.75 };
-  var arrEl = document.querySelector('.slide-8 .arr-count');
+  var arrEl = document.querySelector('.slide-20 .arr-count');
   var animation = new TimelineMax()
     .to(".slide-1 .thought", 4, { opacity: 0, display: 'none' }, '=32')
     .to(".slide-1 .callout:nth-of-type(2)", 8, { opacity: 1, left: '40%' })
@@ -96,141 +96,141 @@ observer.check('Hii', 10000).then(function() {
     .to(".slide-6 .callout:nth-of-type(3)", 8, { opacity: 1, left: '3%' })
 
     .to(".slide-6", 8, { opacity: 0, display: 'none' }, '=32')
-    .to(".slide-7", 8, { opacity: 1, display: 'flex' }, '-=8')
-
-    .fromTo(".slide-7 .jaunt-phone", 10, { opacity: 0, y: 90, rotation: 4 }, { opacity: 1, y: 0, rotation: 0 })
-    .to(".slide-7 .callout:nth-of-type(1)", 8, { opacity: 1, left: '6%' }, '-=6')
-    .to(".slide-7 .jp-card-1", 10, { xPercent: -150, rotation: -14, opacity: 0 })
-    .to(".slide-7 .callout:nth-of-type(2)", 8, { opacity: 1, left: '5%' })
-    .to(".slide-7 .jp-card-2", 10, { xPercent: -150, rotation: 12, opacity: 0 })
-    .fromTo(".slide-7 img:nth-of-type(2)", 10, { opacity: 0, x: -90 }, { opacity: 1, x: 0 })
-    .to(".slide-7 .callout:nth-of-type(3)", 8, { opacity: 1, left: '4%' }, '-=4')
-    .to(".slide-7 .jp-card-3", 10, { xPercent: -150, rotation: -10, opacity: 0 }, '-=4')
-    .fromTo(".slide-7 img:nth-of-type(3)", 10, { opacity: 0, scale: 0.7, transformOrigin: '50% 100%' }, { opacity: 1, scale: 1 })
-    .to(".slide-7 .callout:nth-of-type(4)", 8, { opacity: 1, left: '4%' })
-
-    .to(".slide-7", 8, { opacity: 0, display: 'none' }, '=32')
-    .to(".slide-8", 8, { opacity: 1, display: 'flex' }, '-=8')
-
-    .fromTo(".slide-8 img:nth-of-type(2)", 10, { opacity: 0, y: 60 }, { opacity: 1, y: 0 })
-    .to(".slide-8 .callout:nth-of-type(1)", 8, { opacity: 1, left: '6%' }, '-=6')
-    .fromTo(".slide-8 .arr-chart", 10, { opacity: 0, y: 70 }, { opacity: 1, y: 0 })
-    .fromTo(".slide-8 .arr-bar", 8, { scaleY: 0, transformOrigin: '50% 100%' }, { scaleY: 1, stagger: 3 })
-    .to(arrProxy, 20, { v: 5, ease: 'none', onUpdate: function() { if (arrEl) { arrEl.textContent = '$' + arrProxy.v.toFixed(2) + 'M'; } } }, '-=10')
-    .to(".slide-8 .callout:nth-of-type(2)", 8, { opacity: 1, left: '5%' })
-    .to(".slide-8 .callout:nth-of-type(3)", 8, { opacity: 1, left: '4%' })
-    .to(".slide-8 .callout:nth-of-type(4)", 8, { opacity: 1, left: '4%' })
-
-    .to(".slide-8", 8, { opacity: 0, display: 'none' }, '=32')
-    .to(".slide-9", 8, { opacity: 1, display: 'flex' }, '-=8')
-
-    .to(".slide-9 .callout:nth-of-type(1)", 8, { opacity: 1, left: '6%' })
-    .to(".slide-9 img:nth-of-type(2)", 8, { opacity: 1 }, '-=8')
-    .to(".slide-9 .callout:nth-of-type(2)", 8, { opacity: 1, left: '4%' })
-    .to(".slide-9 img:nth-of-type(3)", 8, { opacity: 1 })
-    .to(".slide-9 img:nth-of-type(4)", 8, { opacity: 1 })
-    .to(".slide-9 img:nth-of-type(5)", 8, { opacity: 1 })
-    .to(".slide-9 img:nth-of-type(6)", 8, { opacity: 1 })
-    .to(".slide-9 .callout:nth-of-type(3)", 8, { opacity: 1, left: '6%' })
-    .to(".slide-9 img:nth-of-type(7)", 8, { opacity: 1 })
-
-    .to(".slide-9", 8, { opacity: 0, display: 'none' }, '=32')
-    .to(".slide-10", 8, { opacity: 1, display: 'flex' }, '-=8')
-
-    .to(".slide-10 .callout:nth-of-type(1)", 8, { opacity: 1, left: '6%' })
-    .fromTo(".slide-10 .clients-big", 8, { opacity: 0, scale: 0.6, rotation: -2 }, { opacity: 0.3, scale: 1, rotation: -8, ease: 'back.out(1.5)' })
-    .fromTo(".slide-10 .client-chip:nth-child(1), .slide-10 .client-chip:nth-child(2), .slide-10 .client-chip:nth-child(3), .slide-10 .client-chip:nth-child(4)", 7, { opacity: 0, scale: 0, rotation: -6 }, { opacity: 1, scale: 1, rotation: 0, stagger: 1.5, ease: 'back.out(1.8)' })
-    .to(".slide-10 .callout:nth-of-type(2)", 8, { opacity: 1, left: '4%' })
-    .fromTo(".slide-10 .client-chip:nth-child(5), .slide-10 .client-chip:nth-child(6), .slide-10 .client-chip:nth-child(7), .slide-10 .client-chip:nth-child(8)", 7, { opacity: 0, scale: 0, rotation: 6 }, { opacity: 1, scale: 1, rotation: 0, stagger: 1.5, ease: 'back.out(1.8)' })
-    .to(".slide-10 .callout:nth-of-type(3)", 8, { opacity: 1, left: '4%' })
-
-    .to(".slide-10", 8, { opacity: 0, display: 'none' }, '=32')
-    .to(".slide-11", 8, { opacity: 1, display: 'flex' }, '-=8')
-
-    .to(".slide-11 .callout:nth-of-type(1)", 8, { opacity: 1, left: '6%' })
-    .to(".slide-11 img:nth-of-type(2)", 8, { opacity: 1, transform: 'perspective(400px)' })
-    .to(".slide-11 .callout:nth-of-type(2)", 8, { opacity: 1, left: '4%' })
-    .to(".slide-11 img:nth-of-type(3)", 8, { opacity: 1 }, '-=8')
-
-    .to(".slide-11", 8, { opacity: 0, display: 'none' }, '=32')
-    .to(".slide-12", 8, { opacity: 1, display: 'flex' }, '-=8')
-
-    .to(".slide-12 img:nth-of-type(2)", 8, { transform: 'translate3d(0, 0, 0)', opacity: 1 })
-    .to(".slide-12 img:nth-of-type(3)", 8, { left: '45%' })
-    .to(".slide-12 .callout:nth-of-type(1)", 8, { opacity: 1, left: '6%' }, '-=4')
-    .to(".slide-12 img:nth-of-type(4)", 24, { opacity: 1 })
-    .to(".slide-12 img:nth-of-type(3)", 8, { left: '55%' }, '-=28')
-    .to(".slide-12 img:nth-of-type(3)", 8, { left: '50%' }, '-=20')
-    .to(".slide-12 img:nth-of-type(3)", 8, { left: '45%' }, '-=12')
-    .to(".slide-12 .callout:nth-of-type(2)", 8, { opacity: 1, left: '4%' }, '-=16')
-    .to(".slide-12 img:nth-of-type(3)", 8, { left: '55%' }, '-=4')
-    .to(".slide-12 img:nth-of-type(3)", 8, { left: '50%' })
-
-    .to(".slide-12", 8, { opacity: 0, display: 'none' }, '=32')
-    .to(".slide-13", 8, { opacity: 1, display: 'flex' }, '-=8')
-
-    .to(".slide-13 img:nth-of-type(1)", 8, { top: '10rem', opacity: 1 })
-    .to(".slide-13 .callout:nth-of-type(1)", 8, { opacity: 1, left: '12%' }, '-=4')
-    .to(".slide-13 .callout:nth-of-type(2)", 8, { opacity: 1, left: '8%' })
-
-    .to(".slide-13", 8, { opacity: 0, display: 'none' }, '=32')
-    .to(".slide-14", 8, { opacity: 1, display: 'flex' }, '-=8')
-
-    .to(".slide-14 img:nth-of-type(2)", 8, { opacity: 1 })
-    .to(".slide-14 img:nth-of-type(3)", 8, { opacity: 1 })
-    .to(".slide-14 .callout:nth-of-type(1)", 8, { opacity: 1, left: '8%' })
-    .to(".slide-14 img:nth-of-type(4)", 8, { opacity: 1, top: 0 }, '-=4')
-    .to(".slide-14 .callout:nth-of-type(2)", 8, { opacity: 1, left: '6%' })
-    .to(".slide-14 .callout:nth-of-type(3)", 8, { opacity: 1, left: '2%' })
-
-    .to(".slide-14", 8, { opacity: 0, display: 'none' }, '=32')
-    .to(".slide-15", 8, { opacity: 1, display: 'flex' }, '-=8')
-
-    .to(".slide-15 .callout:nth-of-type(1)", 8, { opacity: 1, left: '8%' })
-    .to(".slide-15 img:nth-of-type(2)", 8, { opacity: 1, transform: 'perspective(400px)' })
-    .to(".slide-15 .callout:nth-of-type(2)", 8, { opacity: 1, left: '6%' })
-
-    .to(".slide-15", 8, { opacity: 0, display: 'none' }, '=32')
-    .to(".slide-16", 8, { opacity: 1, display: 'flex' }, '-=8')
-
-    .to(".slide-16 .callout:nth-of-type(1)", 8, { opacity: 1, left: '8%' })
-    .to(".slide-16 img:nth-of-type(2)", 8, { opacity: 1 })
-    .to(".slide-16 .callout:nth-of-type(2)", 8, { opacity: 1, left: '6%' })
-    .to(".slide-16 img:nth-of-type(3)", 8, { opacity: 1 })
-    .to(".slide-16 .callout:nth-of-type(3)", 8, { opacity: 1, left: '4%' })
-
-    .to(".slide-16", 8, { opacity: 0, display: 'none' }, '=32')
-    .to(".slide-17", 8, { opacity: 1, display: 'flex' }, '-=8')
-
-    .fromTo(".slide-17 img:nth-of-type(2)", 16, { top: '-48%', opacity: 0, rotationY: 0 }, { top: '2%', opacity: 1, rotationY: 360, ease: 'none' })
-    .to(".slide-17 .callout:nth-of-type(1)", 8, { opacity: 1, left: '6%' }, '-=6')
-    .fromTo(".slide-17 img:nth-of-type(3)", 10, { opacity: 0, rotation: 7, transformOrigin: '50% 0%' }, { opacity: 1, rotation: -5 })
-    .to(".slide-17 img:nth-of-type(3)", 6, { rotation: 0 })
-    .to(".slide-17 .callout:nth-of-type(2)", 8, { opacity: 1, left: '5%' })
-    .to(".slide-17 .callout:nth-of-type(3)", 8, { opacity: 1, left: '4%' })
-
-    .to(".slide-17", 8, { opacity: 0, display: 'none' }, '=32')
-    .to(".slide-18", 8, { opacity: 1, display: 'flex' }, '-=8')
-
-    .to(".slide-18 img:nth-of-type(2)", 8, { top: 0, opacity: 1 })
-    .to(".slide-18 .callout:nth-of-type(1)", 8, { opacity: 1, left: '8%' })
-    .to(".slide-18 .callout:nth-of-type(2)", 8, { opacity: 1, left: '6%' })
-
-    .to(".slide-18", 8, { opacity: 0, display: 'none' }, '=32')
     .to(".slide-19", 8, { opacity: 1, display: 'flex' }, '-=8')
 
-    .to(".slide-19 img:nth-of-type(2)", 16, { top: '0', opacity: 1 })
-    .to(".slide-19 .callout:nth-of-type(1)", 8, { opacity: 1, left: '8%' })
-    .to(".slide-19 .callout:nth-of-type(2)", 8, { opacity: 1, left: '6%' })
-    .to(".slide-19 img:nth-of-type(2)", 16, { top: '-100%', opacity: 0 }, '=16')
+    .fromTo(".slide-19 .jaunt-phone", 10, { opacity: 0, y: 90, rotation: 4 }, { opacity: 1, y: 0, rotation: 0 })
+    .to(".slide-19 .callout:nth-of-type(1)", 8, { opacity: 1, left: '6%' }, '-=6')
+    .to(".slide-19 .jp-card-1", 10, { xPercent: -150, rotation: -14, opacity: 0 })
+    .to(".slide-19 .callout:nth-of-type(2)", 8, { opacity: 1, left: '5%' })
+    .to(".slide-19 .jp-card-2", 10, { xPercent: -150, rotation: 12, opacity: 0 })
+    .fromTo(".slide-19 img:nth-of-type(2)", 10, { opacity: 0, x: -90 }, { opacity: 1, x: 0 })
+    .to(".slide-19 .callout:nth-of-type(3)", 8, { opacity: 1, left: '4%' }, '-=4')
+    .to(".slide-19 .jp-card-3", 10, { xPercent: -150, rotation: -10, opacity: 0 }, '-=4')
+    .fromTo(".slide-19 img:nth-of-type(3)", 10, { opacity: 0, scale: 0.7, transformOrigin: '50% 100%' }, { opacity: 1, scale: 1 })
+    .to(".slide-19 .callout:nth-of-type(4)", 8, { opacity: 1, left: '4%' })
 
     .to(".slide-19", 8, { opacity: 0, display: 'none' }, '=32')
     .to(".slide-20", 8, { opacity: 1, display: 'flex' }, '-=8')
 
-    .to(".slide-20 .card", 8, { transform: 'perspective(400px)', opacity: 1 })
-    .to(".slide-20 .callout:nth-of-type(1)", 8, { opacity: 1, left: '8%' })
-    .to(".slide-20 .callout:nth-of-type(2)", 8, { opacity: 1, left: '6%' })
-    .to(".slide-20 .callout:nth-of-type(3)", 8, { opacity: 1, left: '6%' });
+    .fromTo(".slide-20 img:nth-of-type(2)", 10, { opacity: 0, y: 60 }, { opacity: 1, y: 0 })
+    .to(".slide-20 .callout:nth-of-type(1)", 8, { opacity: 1, left: '6%' }, '-=6')
+    .fromTo(".slide-20 .arr-chart", 10, { opacity: 0, y: 70 }, { opacity: 1, y: 0 })
+    .fromTo(".slide-20 .arr-bar", 8, { scaleY: 0, transformOrigin: '50% 100%' }, { scaleY: 1, stagger: 3 })
+    .to(arrProxy, 20, { v: 5, ease: 'none', onUpdate: function() { if (arrEl) { arrEl.textContent = '$' + arrProxy.v.toFixed(2) + 'M'; } } }, '-=10')
+    .to(".slide-20 .callout:nth-of-type(2)", 8, { opacity: 1, left: '5%' })
+    .to(".slide-20 .callout:nth-of-type(3)", 8, { opacity: 1, left: '4%' })
+    .to(".slide-20 .callout:nth-of-type(4)", 8, { opacity: 1, left: '4%' })
+
+    .to(".slide-20", 8, { opacity: 0, display: 'none' }, '=32')
+    .to(".slide-21", 8, { opacity: 1, display: 'flex' }, '-=8')
+
+    .to(".slide-21 .callout:nth-of-type(1)", 8, { opacity: 1, left: '6%' })
+    .to(".slide-21 img:nth-of-type(2)", 8, { opacity: 1 }, '-=8')
+    .to(".slide-21 .callout:nth-of-type(2)", 8, { opacity: 1, left: '4%' })
+    .to(".slide-21 img:nth-of-type(3)", 8, { opacity: 1 })
+    .to(".slide-21 img:nth-of-type(4)", 8, { opacity: 1 })
+    .to(".slide-21 img:nth-of-type(5)", 8, { opacity: 1 })
+    .to(".slide-21 img:nth-of-type(6)", 8, { opacity: 1 })
+    .to(".slide-21 .callout:nth-of-type(3)", 8, { opacity: 1, left: '6%' })
+    .to(".slide-21 img:nth-of-type(7)", 8, { opacity: 1 })
+
+    .to(".slide-21", 8, { opacity: 0, display: 'none' }, '=32')
+    .to(".slide-22", 8, { opacity: 1, display: 'flex' }, '-=8')
+
+    .to(".slide-22 .callout:nth-of-type(1)", 8, { opacity: 1, left: '6%' })
+    .fromTo(".slide-22 .clients-big", 8, { opacity: 0, scale: 0.6, rotation: -2 }, { opacity: 0.3, scale: 1, rotation: -8, ease: 'back.out(1.5)' })
+    .fromTo(".slide-22 .client-chip:nth-child(1), .slide-22 .client-chip:nth-child(2), .slide-22 .client-chip:nth-child(3), .slide-22 .client-chip:nth-child(4)", 7, { opacity: 0, scale: 0, rotation: -6 }, { opacity: 1, scale: 1, rotation: 0, stagger: 1.5, ease: 'back.out(1.8)' })
+    .to(".slide-22 .callout:nth-of-type(2)", 8, { opacity: 1, left: '4%' })
+    .fromTo(".slide-22 .client-chip:nth-child(5), .slide-22 .client-chip:nth-child(6), .slide-22 .client-chip:nth-child(7), .slide-22 .client-chip:nth-child(8)", 7, { opacity: 0, scale: 0, rotation: 6 }, { opacity: 1, scale: 1, rotation: 0, stagger: 1.5, ease: 'back.out(1.8)' })
+    .to(".slide-22 .callout:nth-of-type(3)", 8, { opacity: 1, left: '4%' })
+
+    .to(".slide-22", 8, { opacity: 0, display: 'none' }, '=32')
+    .to(".slide-23", 8, { opacity: 1, display: 'flex' }, '-=8')
+
+    .to(".slide-23 .callout:nth-of-type(1)", 8, { opacity: 1, left: '6%' })
+    .to(".slide-23 img:nth-of-type(2)", 8, { opacity: 1, transform: 'perspective(400px)' })
+    .to(".slide-23 .callout:nth-of-type(2)", 8, { opacity: 1, left: '4%' })
+    .to(".slide-23 img:nth-of-type(3)", 8, { opacity: 1 }, '-=8')
+
+    .to(".slide-23", 8, { opacity: 0, display: 'none' }, '=32')
+    .to(".slide-24", 8, { opacity: 1, display: 'flex' }, '-=8')
+
+    .to(".slide-24 img:nth-of-type(2)", 8, { transform: 'translate3d(0, 0, 0)', opacity: 1 })
+    .to(".slide-24 img:nth-of-type(3)", 8, { left: '45%' })
+    .to(".slide-24 .callout:nth-of-type(1)", 8, { opacity: 1, left: '6%' }, '-=4')
+    .to(".slide-24 img:nth-of-type(4)", 24, { opacity: 1 })
+    .to(".slide-24 img:nth-of-type(3)", 8, { left: '55%' }, '-=28')
+    .to(".slide-24 img:nth-of-type(3)", 8, { left: '50%' }, '-=20')
+    .to(".slide-24 img:nth-of-type(3)", 8, { left: '45%' }, '-=12')
+    .to(".slide-24 .callout:nth-of-type(2)", 8, { opacity: 1, left: '4%' }, '-=16')
+    .to(".slide-24 img:nth-of-type(3)", 8, { left: '55%' }, '-=4')
+    .to(".slide-24 img:nth-of-type(3)", 8, { left: '50%' })
+
+    .to(".slide-24", 8, { opacity: 0, display: 'none' }, '=32')
+    .to(".slide-25", 8, { opacity: 1, display: 'flex' }, '-=8')
+
+    .to(".slide-25 img:nth-of-type(1)", 8, { top: '10rem', opacity: 1 })
+    .to(".slide-25 .callout:nth-of-type(1)", 8, { opacity: 1, left: '12%' }, '-=4')
+    .to(".slide-25 .callout:nth-of-type(2)", 8, { opacity: 1, left: '8%' })
+
+    .to(".slide-25", 8, { opacity: 0, display: 'none' }, '=32')
+    .to(".slide-26", 8, { opacity: 1, display: 'flex' }, '-=8')
+
+    .to(".slide-26 img:nth-of-type(2)", 8, { opacity: 1 })
+    .to(".slide-26 img:nth-of-type(3)", 8, { opacity: 1 })
+    .to(".slide-26 .callout:nth-of-type(1)", 8, { opacity: 1, left: '8%' })
+    .to(".slide-26 img:nth-of-type(4)", 8, { opacity: 1, top: 0 }, '-=4')
+    .to(".slide-26 .callout:nth-of-type(2)", 8, { opacity: 1, left: '6%' })
+    .to(".slide-26 .callout:nth-of-type(3)", 8, { opacity: 1, left: '2%' })
+
+    .to(".slide-26", 8, { opacity: 0, display: 'none' }, '=32')
+    .to(".slide-27", 8, { opacity: 1, display: 'flex' }, '-=8')
+
+    .to(".slide-27 .callout:nth-of-type(1)", 8, { opacity: 1, left: '8%' })
+    .to(".slide-27 img:nth-of-type(2)", 8, { opacity: 1, transform: 'perspective(400px)' })
+    .to(".slide-27 .callout:nth-of-type(2)", 8, { opacity: 1, left: '6%' })
+
+    .to(".slide-27", 8, { opacity: 0, display: 'none' }, '=32')
+    .to(".slide-28", 8, { opacity: 1, display: 'flex' }, '-=8')
+
+    .to(".slide-28 .callout:nth-of-type(1)", 8, { opacity: 1, left: '8%' })
+    .to(".slide-28 img:nth-of-type(2)", 8, { opacity: 1 })
+    .to(".slide-28 .callout:nth-of-type(2)", 8, { opacity: 1, left: '6%' })
+    .to(".slide-28 img:nth-of-type(3)", 8, { opacity: 1 })
+    .to(".slide-28 .callout:nth-of-type(3)", 8, { opacity: 1, left: '4%' })
+
+    .to(".slide-28", 8, { opacity: 0, display: 'none' }, '=32')
+    .to(".slide-29", 8, { opacity: 1, display: 'flex' }, '-=8')
+
+    .fromTo(".slide-29 img:nth-of-type(2)", 16, { top: '-48%', opacity: 0, rotationY: 0 }, { top: '2%', opacity: 1, rotationY: 360, ease: 'none' })
+    .to(".slide-29 .callout:nth-of-type(1)", 8, { opacity: 1, left: '6%' }, '-=6')
+    .fromTo(".slide-29 img:nth-of-type(3)", 10, { opacity: 0, rotation: 7, transformOrigin: '50% 0%' }, { opacity: 1, rotation: -5 })
+    .to(".slide-29 img:nth-of-type(3)", 6, { rotation: 0 })
+    .to(".slide-29 .callout:nth-of-type(2)", 8, { opacity: 1, left: '5%' })
+    .to(".slide-29 .callout:nth-of-type(3)", 8, { opacity: 1, left: '4%' })
+
+    .to(".slide-29", 8, { opacity: 0, display: 'none' }, '=32')
+    .to(".slide-30", 8, { opacity: 1, display: 'flex' }, '-=8')
+
+    .to(".slide-30 img:nth-of-type(2)", 8, { top: 0, opacity: 1 })
+    .to(".slide-30 .callout:nth-of-type(1)", 8, { opacity: 1, left: '8%' })
+    .to(".slide-30 .callout:nth-of-type(2)", 8, { opacity: 1, left: '6%' })
+
+    .to(".slide-30", 8, { opacity: 0, display: 'none' }, '=32')
+    .to(".slide-31", 8, { opacity: 1, display: 'flex' }, '-=8')
+
+    .to(".slide-31 img:nth-of-type(2)", 16, { top: '0', opacity: 1 })
+    .to(".slide-31 .callout:nth-of-type(1)", 8, { opacity: 1, left: '8%' })
+    .to(".slide-31 .callout:nth-of-type(2)", 8, { opacity: 1, left: '6%' })
+    .to(".slide-31 img:nth-of-type(2)", 16, { top: '-100%', opacity: 0 }, '=16')
+
+    .to(".slide-31", 8, { opacity: 0, display: 'none' }, '=32')
+    .to(".slide-32", 8, { opacity: 1, display: 'flex' }, '-=8')
+
+    .to(".slide-32 .card", 8, { transform: 'perspective(400px)', opacity: 1 })
+    .to(".slide-32 .callout:nth-of-type(1)", 8, { opacity: 1, left: '8%' })
+    .to(".slide-32 .callout:nth-of-type(2)", 8, { opacity: 1, left: '6%' })
+    .to(".slide-32 .callout:nth-of-type(3)", 8, { opacity: 1, left: '6%' });
 
   new ScrollMagic.Scene({
     triggerElement: ".container-perspective",

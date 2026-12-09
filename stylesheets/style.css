@@ -25,51 +25,87 @@ body.fonts-loaded {
   background-color: #C9DBF5;
 }
 .slide-6 .dot, .slide-7 {
-  background-color: #C5DEF6;
+  background-color: #F6CBD9;
 }
 .slide-7 .dot, .slide-8 {
-  background-color: #C2E4F4;
+  background-color: #F6D1CB;
 }
 .slide-8 .dot, .slide-9 {
-  background-color: #CDE3F4;
+  background-color: #F4E6CD;
 }
 .slide-9 .dot, .slide-10 {
-  background-color: #CDEEF2;
+  background-color: #F4EECD;
 }
 .slide-10 .dot, .slide-11 {
-  background-color: #D0F1ED;
+  background-color: #ECF1D0;
 }
 .slide-11 .dot, .slide-12 {
-  background-color: #D1F0E4;
+  background-color: #DBEECD;
 }
 .slide-12 .dot, .slide-13 {
+  background-color: #CDEED2;
+}
+.slide-13 .dot, .slide-14 {
   background-color: #D1F0E4;
 }
-.slide-13 {
+.slide-14 .dot, .slide-15 {
+  background-color: #D0F1ED;
+}
+.slide-15 .dot, .slide-16 {
+  background-color: #CDEEF2;
+}
+.slide-16 .dot, .slide-17 {
+  background-color: #CDE3F4;
+}
+.slide-17 .dot, .slide-18 {
+  background-color: #C9DBF5;
+}
+.slide-18 .dot, .slide-19 {
+  background-color: #C5DEF6;
+}
+.slide-19 .dot, .slide-20 {
+  background-color: #C2E4F4;
+}
+.slide-20 .dot, .slide-21 {
+  background-color: #CDE3F4;
+}
+.slide-21 .dot, .slide-22 {
+  background-color: #CDEEF2;
+}
+.slide-22 .dot, .slide-23 {
+  background-color: #D0F1ED;
+}
+.slide-23 .dot, .slide-24 {
+  background-color: #D1F0E4;
+}
+.slide-24 .dot, .slide-25 {
+  background-color: #D1F0E4;
+}
+.slide-25 {
   background-image: url('/images/linkedin-bg.svg');
   background-size: contain;
   background-position: top;
   background-repeat: no-repeat;
 }
-.slide-13 .dot, .slide-14 {
+.slide-25 .dot, .slide-26 {
   background-color: #CDEED2;
 }
-.slide-14 .dot, .slide-15 {
+.slide-26 .dot, .slide-27 {
   background-color: #DBEECD;
 }
-.slide-15 .dot, .slide-16 {
+.slide-27 .dot, .slide-28 {
   background-color: #ECF1D0;
 }
-.slide-16 .dot, .slide-17 {
+.slide-28 .dot, .slide-29 {
   background-color: #F4EECD;
 }
-.slide-17 .dot, .slide-18 {
+.slide-29 .dot, .slide-30 {
   background-color: #F4E6CD;
 }
-.slide-18 .dot, .slide-19 {
+.slide-30 .dot, .slide-31 {
   background-color: #F6DECB;
 }
-.slide-19 .dot, .slide-20 {
+.slide-31 .dot, .slide-32 {
   background-color: #F6D1CB;
 }
 .card {
@@ -399,7 +435,7 @@ body.fonts-loaded {
   }
 }
 @media (min-width: 960px) {
-  .slide-13 {
+  .slide-25 {
     background-size: cover;
   }
 }
