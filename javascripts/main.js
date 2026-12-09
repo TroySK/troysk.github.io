@@ -410,7 +410,8 @@ observer.check('Hii', 10000).then(function() {
     .to(".slide-33 .card", 8, { transform: 'perspective(400px)', opacity: 1 })
     .to(".slide-33 .callout:nth-of-type(1)", 8, { opacity: 1, left: '8%' })
     .to(".slide-33 .callout:nth-of-type(2)", 8, { opacity: 1, left: '6%' })
-    .to(".slide-33 .callout:nth-of-type(3)", 8, { opacity: 1, left: '6%' });
+    .to(".slide-33 .callout:nth-of-type(3)", 8, { opacity: 1, left: '6%' })
+    .to(".slide-33 .callout:nth-of-type(4)", 8, { opacity: 1, left: '6%' });
 
   var scene = new ScrollMagic.Scene({
     triggerElement: ".container-perspective",
