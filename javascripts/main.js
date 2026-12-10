@@ -96,7 +96,6 @@ observer.check('Hii', 10000).then(function() {
     .addLabel('s6')
     .to(".slide-6", 8, { opacity: 1, display: 'flex' }, '-=8')
 
-    .fromTo(".slide-6 .intro-sun", 12, { y: 140, opacity: 0 }, { y: 0, opacity: 1 })
     .fromTo(".slide-6 .intro-motif", 10, { opacity: 0, scale: 0.7, rotation: -5, transformOrigin: '50% 60%' }, { opacity: 1, scale: 1, rotation: 0, ease: 'back.out(1.6)' }, '-=6')
     .to(".slide-6 .callout:nth-of-type(1)", 8, { opacity: 1, left: '6%' })
     .to(".slide-6 .callout:nth-of-type(2)", 8, { opacity: 1, left: '5%' })
