@@ -516,6 +516,12 @@ observer.check('Hii', 10000).then(function() {
       }
     });
   }
+  function preloadAround(activeNum) {
+    for (var k = Math.max(1, activeNum - 1); k <= Math.min(33, activeNum + 4); k++) {
+      var slide = document.querySelector('.slide-' + k);
+      if (slide) slide.querySelectorAll('img[loading="lazy"]').forEach(function(im) { im.loading = 'eager'; });
+    }
+  }
   var lastActiveSlide = 0;
   function syncFromDom() {
     var best = null, bestOp = 0;
@@ -530,6 +536,7 @@ observer.check('Hii', 10000).then(function() {
       if (n !== lastActiveSlide) {
         lastActiveSlide = n;
         if (SLUGS[n]) history.replaceState(null, '', '#/' + SLUGS[n]);
+        preloadAround(n);
       }
     }
   }
@@ -540,6 +547,7 @@ observer.check('Hii', 10000).then(function() {
       syncFromDom();
     });
     syncSlideA11y(1);
+    preloadAround(1);
     setChapter(0);
   }
   function jumpToSlide(n, instant) {
