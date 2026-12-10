@@ -33,7 +33,7 @@ observer.check('Hii', 10000).then(function() {
     .to(".slide-2 img:nth-of-type(2)", 8, { height: '100%' })
     .to(".slide-2 img:nth-of-type(3)", 8, { opacity: 1 })
     .to(".slide-2 img:nth-of-type(4)", 8, { opacity: 1 })
-    .to(".slide-2 .callout", 8, { opacity: 1, left: '4%' })
+    .to(".slide-2 .callout", 8, { opacity: 1, left: '55%', top: '35%' })
     .to(".slide-2 img:nth-of-type(3)", 8, { opacity: 0, bottom: '21rem', top: 'auto' }, '=8')
     .to(".slide-2 img:nth-of-type(5)", 8, { opacity: 1 })
     .to(".slide-2 img:nth-of-type(5)", 12, { opacity: 1, height: '100%', top: 0 })
@@ -496,7 +496,7 @@ observer.check('Hii', 10000).then(function() {
 
   var progressBar = document.getElementById('resumeProgressBar');
   var chapterLabel = document.getElementById('resumeChapterLabel');
-  var chapterButtons = document.querySelectorAll('.resume-nav button');
+  var chapterButtons = document.querySelectorAll('.resume-nav button[data-chapter]');
   var chapters = [
     { at: 0, name: 'Introduction', key: 'start' },
     { label: 'ch-projects', name: '2026 Projects' },
@@ -512,7 +512,7 @@ observer.check('Hii', 10000).then(function() {
     chapters.forEach(function(ch) { if (p >= ch.frac) current = ch; });
     if (chapterLabel && chapterLabel.textContent !== current.name) chapterLabel.textContent = current.name;
     chapterButtons.forEach(function(btn) {
-      btn.classList.toggle('active', btn.dataset.chapter === current.key || btn.dataset.chapter === current.label);
+      btn.classList.toggle('active', Boolean((current.key && btn.dataset.chapter === current.key) || (current.label && btn.dataset.chapter === current.label)));
     });
   }
   var allSlides = document.querySelectorAll('.slide');
@@ -589,6 +589,31 @@ observer.check('Hii', 10000).then(function() {
       jumpToSlide(chapterSlides[key] || 1, false);
     });
   });
+  var autoBtn = document.getElementById('autoScrollToggle');
+  var autoScrollEnabled = true;
+  if (autoBtn) {
+    if (reducedMotion) {
+      autoBtn.style.display = 'none';
+    } else {
+      try { autoScrollEnabled = localStorage.getItem('troysk-autoscroll') !== 'off'; } catch (e) {}
+      var syncAutoBtn = function() {
+        autoBtn.setAttribute('aria-pressed', String(autoScrollEnabled));
+        autoBtn.setAttribute('aria-label', autoScrollEnabled ? 'Pause auto scroll' : 'Resume auto scroll');
+        var lbl = autoBtn.querySelector('.auto-label');
+        if (lbl) lbl.textContent = autoScrollEnabled ? 'Pause auto' : 'Resume auto';
+        var ic = autoBtn.querySelector('.auto-icon');
+        if (ic) ic.textContent = autoScrollEnabled ? '\u23F8' : '\u25B6';
+        autoBtn.classList.toggle('is-off', !autoScrollEnabled);
+      };
+      syncAutoBtn();
+      autoBtn.addEventListener('click', function() {
+        autoScrollEnabled = !autoScrollEnabled;
+        lastInteract = performance.now();
+        try { localStorage.setItem('troysk-autoscroll', autoScrollEnabled ? 'on' : 'off'); } catch (e) {}
+        syncAutoBtn();
+      });
+    }
+  }
   if (!reducedMotion) {
     var lastInteract = performance.now();
     ['wheel', 'touchstart', 'touchmove', 'keydown', 'pointerdown', 'mousedown'].forEach(function(ev) {
@@ -598,7 +623,7 @@ observer.check('Hii', 10000).then(function() {
     function autoScroll(now) {
       var dt = (now - lastFrame) / 1000;
       lastFrame = now;
-      if (!document.hidden && now - lastInteract > 2000) {
+      if (autoScrollEnabled && !document.hidden && now - lastInteract > 2000) {
         var maxY = document.documentElement.scrollHeight - window.innerHeight;
         if (window.scrollY < maxY - 4) window.scrollBy(0, 520 * dt);
       }

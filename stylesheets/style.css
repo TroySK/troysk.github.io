@@ -476,7 +476,7 @@ body.fonts-loaded {
 }
 .proj-month {
   position: absolute;
-  top: 1.4rem;
+  top: 3.4rem;
   right: 4%;
   background: #12365E;
   color: #fff;
@@ -491,7 +491,7 @@ body.fonts-loaded {
 .proj-motif { z-index: 3; }
 .proj-copy {
   position: absolute;
-  top: 1.4rem;
+  top: 3.7rem;
   right: calc(4% + 19rem);
   z-index: 5;
   background: rgba(255, 255, 255, 0.85);
@@ -640,10 +640,14 @@ body.fonts-loaded {
   cursor: pointer;
 }
 .resume-nav button:hover { background: #EEF2F7; color: #12365E; }
+.resume-nav button.is-off { opacity: 0.55; }
+.resume-nav .auto-icon { display: none; }
 .resume-nav button.active { background: #12365E; color: #fff; }
 @media (max-width: 600px) {
   .resume-nav-current { display: none; }
   .resume-nav button { font-size: 0.72rem; padding: 0.22rem 0.4rem; }
+  .resume-nav .auto-label { display: none; }
+  .resume-nav .auto-icon { display: inline; }
 }
 @media (min-width: 960px) {
   .slide-26 {
