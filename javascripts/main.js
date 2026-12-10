@@ -277,6 +277,7 @@ observer.check('Hii', 10000).then(function() {
     .to(".slide-18 .proj-shot", 16, { y: -36, ease: 'none' }, '-=6')
     .to(".slide-18 .callout:nth-of-type(3)", 8, { opacity: 1, left: '4%' })
     .to(".slide-18 .callout:nth-of-type(4)", 8, { opacity: 1, left: '4%' })
+    .to(".slide-18 .callout:nth-of-type(5)", 8, { opacity: 1, left: '4%' })
     .to(".slide-18 .proj-motif", 10, { rotation: -3, y: -16 })
     .to(".slide-18 .proj-frame", 10, { rotation: -1, y: -10 })
 
@@ -446,7 +447,8 @@ observer.check('Hii', 10000).then(function() {
     .to(".slide-33 .callout:nth-of-type(1)", 8, { opacity: 1, left: '8%' })
     .to(".slide-33 .callout:nth-of-type(2)", 8, { opacity: 1, left: '6%' })
     .to(".slide-33 .callout:nth-of-type(3)", 8, { opacity: 1, left: '6%' })
-    .to(".slide-33 .callout:nth-of-type(4)", 8, { opacity: 1, left: '6%' });
+    .to(".slide-33 .callout:nth-of-type(4)", 8, { opacity: 1, left: '6%' })
+    .to(".slide-33 .callout:nth-of-type(5)", 8, { opacity: 1, left: '6%' });
 
   function cleanupStatic() {
     document.querySelectorAll('.slide img, .slide .callout, .slide .proj-frame, .slide .proj-browser, .slide .proj-phone, .slide .proj-tablet, .slide .client-chip, .slide .jp-card, .slide .arr-chart, .slide .toolkit-orbit, .slide .card, .slide .thought, .slide .tk-badge, .slide .tk-core, .slide .arr-bar').forEach(function(el) {
