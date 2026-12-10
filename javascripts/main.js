@@ -537,29 +537,29 @@ observer.check('Hii', 10000).then(function() {
     }
   }
   var lastActiveSlide = 0;
-  function syncFromDom() {
-    var best = null, bestOp = 0;
-    allSlides.forEach(function(sl) {
-      if (getComputedStyle(sl).display === 'none') return;
-      var o = +getComputedStyle(sl).opacity;
-      if (o > bestOp) { bestOp = o; best = sl; }
-    });
-    if (best) {
-      var n = +best.className.match(/slide-(\d+)/)[1];
+  var slideFracs = [];
+  for (var sn = 1; sn < SLUGS.length; sn++) {
+    var lt0 = animation.getLabelTime('s' + sn);
+    slideFracs[sn] = lt0 == null ? (sn === 1 ? 0 : 1) : lt0 / animation.duration();
+  }
+  function syncFromProgress(p) {
+    var n = 1;
+    for (var sn2 = 2; sn2 < slideFracs.length; sn2++) {
+      if (p >= slideFracs[sn2]) n = sn2; else break;
+    }
+    if (n !== lastActiveSlide) {
+      lastActiveSlide = n;
       syncSlideA11y(n);
-      if (n !== lastActiveSlide) {
-        lastActiveSlide = n;
-        if (SLUGS[n]) history.replaceState(null, '', '#/' + SLUGS[n]);
-        if (window.plausible && SLUGS[n]) window.plausible('Slide View', { props: { slide: SLUGS[n] } });
-        preloadAround(n);
-      }
+      if (SLUGS[n]) history.replaceState(null, '', '#/' + SLUGS[n]);
+      if (window.plausible && SLUGS[n]) window.plausible('Slide View', { props: { slide: SLUGS[n] } });
+      preloadAround(n);
     }
   }
   if (scene) {
     scene.on('progress', function(e) {
       if (progressBar) progressBar.style.transform = 'scaleX(' + e.progress + ')';
       setChapter(e.progress);
-      syncFromDom();
+      syncFromProgress(e.progress);
     });
     syncSlideA11y(1);
     preloadAround(1);
