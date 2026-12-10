@@ -617,17 +617,28 @@ observer.check('Hii', 10000).then(function() {
     }
   }
   if (!reducedMotion) {
+    var AUTO_IDLE_MS = 5000;
     var lastInteract = performance.now();
-    ['wheel', 'touchstart', 'touchmove', 'keydown', 'pointerdown', 'mousedown'].forEach(function(ev) {
-      window.addEventListener(ev, function() { lastInteract = performance.now(); }, { passive: true });
+    var expectedY = window.scrollY;
+    ['wheel', 'touchstart', 'touchmove', 'touchend', 'keydown', 'pointerdown', 'pointerup', 'pointermove', 'mousedown'].forEach(function(ev) {
+      window.addEventListener(ev, function() { lastInteract = performance.now(); expectedY = window.scrollY; }, { passive: true });
     });
     var lastFrame = performance.now();
     function autoScroll(now) {
       var dt = (now - lastFrame) / 1000;
       lastFrame = now;
-      if (autoScrollEnabled && !document.hidden && now - lastInteract > 2000) {
+      // Any scroll position we didn't cause (scrollbar drag, jump keys,
+      // chapter nav, touch momentum) counts as user interaction.
+      if (Math.abs(window.scrollY - expectedY) > 4) {
+        lastInteract = now;
+        expectedY = window.scrollY;
+      }
+      if (autoScrollEnabled && !document.hidden && now - lastInteract > AUTO_IDLE_MS) {
         var maxY = document.documentElement.scrollHeight - window.innerHeight;
-        if (window.scrollY < maxY - 4) window.scrollBy(0, 520 * dt);
+        if (window.scrollY < maxY - 4) {
+          window.scrollBy(0, 520 * dt);
+          expectedY = window.scrollY;
+        }
       }
       requestAnimationFrame(autoScroll);
     }
