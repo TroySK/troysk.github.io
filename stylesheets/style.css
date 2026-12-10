@@ -466,6 +466,7 @@ body.fonts-loaded {
   text-overflow: ellipsis;
 }
 .proj-screen { height: 27rem; overflow: hidden; background: #0B1420; }
+.slide .live-logo { position: static; width: 1.3em; height: 1.3em; left: auto; margin: 0 0.35em 0 0; vertical-align: -0.32em; border-radius: 28%; background: #fff; padding: 0.07em; box-shadow: 0 1px 3px rgba(0,0,0,0.18); }
 .slide .proj-shot {
   position: relative;
   width: 100%;
