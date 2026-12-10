@@ -1,14 +1,19 @@
 <svg viewBox="0 0 420 420" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round">
   <defs>
-    <radialGradient id="sunCore" cx="0.42" cy="0.38" r="0.85"><stop offset="0" stop-color="#FFF3C4"/><stop offset="0.45" stop-color="#FFD97A"/><stop offset="0.8" stop-color="#FFC857"/><stop offset="1" stop-color="#F2784B"/></radialGradient>
-    <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FFE9A8" stop-opacity="0.8"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient>
+    <radialGradient id="sunCore" cx="0.5" cy="0.38" r="0.85">
+      <stop offset="0" stop-color="#FFF6D8"/>
+      <stop offset="0.5" stop-color="#FFE0A0"/>
+      <stop offset="0.82" stop-color="#FFBE6A"/>
+      <stop offset="1" stop-color="#FF9E57"/>
+    </radialGradient>
+    <radialGradient id="sunGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFE9A8" stop-opacity="0.5"/>
+      <stop offset="0.45" stop-color="#FFC46B" stop-opacity="0.13"/>
+      <stop offset="1" stop-color="#FFC46B" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <circle cx="210" cy="210" r="205" fill="url(#sunGlow)"/>
-  <circle cx="210" cy="210" r="118" fill="url(#sunCore)"/>
-  <circle cx="210" cy="210" r="118" fill="none" stroke="#E85A44" stroke-width="5" opacity="0.35"/>
-  <circle cx="170" cy="168" r="26" fill="#FFFFFF" opacity="0.5"/>
-  <circle cx="210" cy="210" r="140" fill="none" stroke="#FFD97A" stroke-width="5" stroke-dasharray="3 16" opacity="0.8"/>
-  <g stroke="#FFC857" stroke-width="9">
-    <path d="M210 52v34M210 334v34M52 210h34M334 210h34M99 99l24 24M297 297l24 24M321 99l-24 24M123 297l-24 24"/>
-  </g>
+  <circle cx="210" cy="210" r="206" fill="url(#sunGlow)"/>
+  <circle cx="210" cy="210" r="84" fill="url(#sunCore)"/>
+  <circle cx="210" cy="210" r="84" fill="none" stroke="#FFB37A" stroke-width="2.5" opacity="0.45"/>
+  <ellipse cx="182" cy="180" rx="17" ry="10" fill="#FFFFFF" opacity="0.20" transform="rotate(-24 182 180)"/>
 </svg>
