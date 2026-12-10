@@ -622,7 +622,7 @@ body.fonts-loaded {
   min-width: 7rem;
   text-align: center;
 }
-.resume-nav button {
+.resume-nav button, .resume-nav-textlink {
   font-family: inherit;
   font-size: 0.8rem;
   color: #42607f;
