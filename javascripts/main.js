@@ -486,6 +486,7 @@ observer.check('Hii', 10000).then(function() {
       entries.forEach(function(en) {
         if (en.isIntersecting) {
           var on = +en.target.className.match(/slide-(\d+)/)[1];
+          lastActiveSlide = on;
           if (window.plausible && SLUGS[on]) window.plausible('Slide View', { props: { slide: SLUGS[on] } });
         }
       });
@@ -587,6 +588,20 @@ observer.check('Hii', 10000).then(function() {
       }
       jumpToSlide(chapterSlides[key] || 1, false);
     });
+  });
+  window.addEventListener('keydown', function(e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target;
+    if (t && t.closest && t.closest('input, textarea, select, [contenteditable]')) return;
+    if (e.key === ' ' && t && t.closest && t.closest('button, a')) return;
+    var isNext = ['ArrowRight', 'ArrowDown', 'PageDown', ' '].indexOf(e.key) > -1;
+    var isPrev = ['ArrowLeft', 'ArrowUp', 'PageUp'].indexOf(e.key) > -1;
+    if (e.key === 'Home') { e.preventDefault(); jumpToSlide(1, false); return; }
+    if (e.key === 'End') { e.preventDefault(); jumpToSlide(33, false); return; }
+    if (!isNext && !isPrev) return;
+    e.preventDefault();
+    var current = lastActiveSlide || 1;
+    jumpToSlide(Math.min(33, Math.max(1, current + (isNext ? 1 : -1))), false);
   });
   function jumpFromHash() {
     var slug = (window.location.hash || '').replace(/^#\/?/, '');
