@@ -589,6 +589,24 @@ observer.check('Hii', 10000).then(function() {
       jumpToSlide(chapterSlides[key] || 1, false);
     });
   });
+  if (!reducedMotion) {
+    var lastInteract = performance.now();
+    ['wheel', 'touchstart', 'touchmove', 'keydown', 'pointerdown', 'mousedown'].forEach(function(ev) {
+      window.addEventListener(ev, function() { lastInteract = performance.now(); }, { passive: true });
+    });
+    var lastFrame = performance.now();
+    function autoScroll(now) {
+      var dt = (now - lastFrame) / 1000;
+      lastFrame = now;
+      if (!document.hidden && now - lastInteract > 2000) {
+        var maxY = document.documentElement.scrollHeight - window.innerHeight;
+        if (window.scrollY < maxY - 4) window.scrollBy(0, 520 * dt);
+      }
+      requestAnimationFrame(autoScroll);
+    }
+    requestAnimationFrame(autoScroll);
+  }
+
   window.addEventListener('keydown', function(e) {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     var t = e.target;
