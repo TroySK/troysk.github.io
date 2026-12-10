@@ -489,6 +489,22 @@ body.fonts-loaded {
   opacity: 0;
 }
 .proj-motif { z-index: 3; }
+.proj-copy {
+  position: absolute;
+  top: 3.9rem;
+  right: 4%;
+  z-index: 5;
+  background: rgba(255, 255, 255, 0.85);
+  border: 0;
+  border-radius: 1.4rem;
+  padding: 0.35rem 0.8rem;
+  box-shadow: 0 0.4rem 1.2rem rgba(11, 36, 63, 0.22);
+  font-family: 'komika_displayregular', sans-serif;
+  font-size: 0.8rem;
+  color: #12365E;
+  cursor: pointer;
+}
+.proj-copy:hover { background: #fff; }
 .callouts-r .callout {
   left: auto;
 }

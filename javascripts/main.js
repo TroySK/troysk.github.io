@@ -14,9 +14,11 @@ observer.check('Hii', 10000).then(function() {
   var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var controller = new ScrollMagic.Controller();
 
+  var SLUGS = [null, 'hi', 'resume', 'developer', 'designer', 'data', '2026', 'screenrecord-in', 'tenminute-date', 'auction-chai', 'invoice-generator', 'self-hosted-app', 'xrecommend', 'convert-audio-video', 'ai-photo-editor', 'unhurried-meditation', 'reps-counter', 'square-feet-calculator', '1000-true-fans', 'toolkit-2025', 'jaunt', 'ipinfo', 'consultant', 'consulting-clients', 'qreoh', 'solidry', 'linkedin', 'slideshare', 'tcs', 'freelancer', 'education', 'about', 'hire-me', 'contact'];
   var arrProxy = { v: 1.75 };
   var arrEl = document.querySelector('.slide-21 .arr-count');
   var animation = new TimelineMax()
+    .addLabel('s1', 0)
     .to(".slide-1 .thought", 4, { opacity: 0, display: 'none' }, '=32')
     .to(".slide-1 .callout:nth-of-type(2)", 8, { opacity: 1, left: '40%' })
     .to(".slide-1 .callout:nth-of-type(3)", 8, { opacity: 1, left: '50%' })
@@ -25,6 +27,7 @@ observer.check('Hii', 10000).then(function() {
     .to(".slide-1 .callout:nth-of-type(6)", 8, { opacity: 1, left: '50%' })
 
     .to(".slide-1", 8, { opacity: 0, display: 'none' }, '=8')
+    .addLabel('s2')
     .to(".slide-2", 8, { opacity: 1, display: 'flex' }, '-=8')
 
     .to(".slide-2 img:nth-of-type(2)", 8, { height: '100%' })
@@ -36,6 +39,7 @@ observer.check('Hii', 10000).then(function() {
     .to(".slide-2 img:nth-of-type(5)", 12, { opacity: 1, height: '100%', top: 0 })
 
     .to(".slide-2", 8, { opacity: 0, display: 'none' }, '=32')
+    .addLabel('s3')
     .to(".slide-3", 8, { opacity: 1, display: 'flex' }, '-=8')
 
     .to(".slide-3 img:nth-of-type(2)", 8, { opacity: 1, top: 0, 'z-index': 1 })
@@ -54,6 +58,7 @@ observer.check('Hii', 10000).then(function() {
     .to(".slide-3 img:nth-of-type(11)", 8, { opacity: 1, top: 0 }, '-=12')
 
     .to(".slide-3", 8, { opacity: 0, display: 'none' }, '=32')
+    .addLabel('s4')
     .to(".slide-4", 8, { opacity: 1, display: 'flex' }, '-=8')
 
     .to(".slide-4 img:nth-of-type(2)", 8, { opacity: 1, top: '10%' })
@@ -72,6 +77,7 @@ observer.check('Hii', 10000).then(function() {
     .to(".slide-4 img:nth-of-type(7)", 8, { rotation: -90 })
 
     .to(".slide-4", 8, { opacity: 0, display: 'none' }, '=32')
+    .addLabel('s5')
     .to(".slide-5", 8, { opacity: 1, display: 'flex' }, '-=8')
 
     .to(".slide-5 .callout:nth-of-type(1)", 8, { opacity: 1, left: '6%' })
@@ -87,6 +93,7 @@ observer.check('Hii', 10000).then(function() {
 
     .to(".slide-5", 8, { opacity: 0, display: 'none' }, '=32')
     .addLabel('ch-projects')
+    .addLabel('s6')
     .to(".slide-6", 8, { opacity: 1, display: 'flex' }, '-=8')
 
     .fromTo(".slide-6 .intro-sun", 12, { y: 140, opacity: 0 }, { y: 0, opacity: 1 })
@@ -99,6 +106,7 @@ observer.check('Hii', 10000).then(function() {
 
     .to(".slide-6", 8, { opacity: 0, display: 'none' }, '=32')
 
+    .addLabel('s7')
     .to(".slide-7", 8, { opacity: 1, display: 'flex' }, '-=8')
 
     .fromTo(".slide-7 .proj-browser", 10, { opacity: 0, y: 90, rotation: 2 }, { opacity: 1, y: 0, rotation: 0 })
@@ -113,6 +121,7 @@ observer.check('Hii', 10000).then(function() {
     .to(".slide-7 .proj-browser", 10, { rotation: -1, y: -10 })
 
     .to(".slide-7", 8, { opacity: 0, display: 'none' }, '=32')
+    .addLabel('s8')
     .to(".slide-8", 8, { opacity: 1, display: 'flex' }, '-=8')
 
     .fromTo(".slide-8 .proj-browser", 10, { opacity: 0, y: 90, rotation: 2 }, { opacity: 1, y: 0, rotation: 0 })
@@ -127,6 +136,7 @@ observer.check('Hii', 10000).then(function() {
     .to(".slide-8 .proj-browser", 10, { rotation: -1, y: -10 })
 
     .to(".slide-8", 8, { opacity: 0, display: 'none' }, '=32')
+    .addLabel('s9')
     .to(".slide-9", 8, { opacity: 1, display: 'flex' }, '-=8')
 
     .fromTo(".slide-9 .proj-browser", 10, { opacity: 0, y: 90, rotation: 2 }, { opacity: 1, y: 0, rotation: 0 })
@@ -141,6 +151,7 @@ observer.check('Hii', 10000).then(function() {
     .to(".slide-9 .proj-browser", 10, { rotation: -1, y: -10 })
 
     .to(".slide-9", 8, { opacity: 0, display: 'none' }, '=32')
+    .addLabel('s10')
     .to(".slide-10", 8, { opacity: 1, display: 'flex' }, '-=8')
 
     .fromTo(".slide-10 .proj-frame", 10, { opacity: 0, y: 90, rotation: 2 }, { opacity: 1, y: 0, rotation: 0 })
@@ -154,6 +165,7 @@ observer.check('Hii', 10000).then(function() {
     .to(".slide-10 .proj-frame", 10, { rotation: -1, y: -10 })
 
     .to(".slide-10", 8, { opacity: 0, display: 'none' }, '=32')
+    .addLabel('s11')
     .to(".slide-11", 8, { opacity: 1, display: 'flex' }, '-=8')
 
     .fromTo(".slide-11 .proj-frame", 10, { opacity: 0, y: 90, rotation: 2 }, { opacity: 1, y: 0, rotation: 0 })
@@ -168,6 +180,7 @@ observer.check('Hii', 10000).then(function() {
     .to(".slide-11 .proj-frame", 10, { rotation: -1, y: -10 })
 
     .to(".slide-11", 8, { opacity: 0, display: 'none' }, '=32')
+    .addLabel('s12')
     .to(".slide-12", 8, { opacity: 1, display: 'flex' }, '-=8')
 
     .fromTo(".slide-12 .proj-frame", 10, { opacity: 0, y: 90, rotation: 2 }, { opacity: 1, y: 0, rotation: 0 })
@@ -182,6 +195,7 @@ observer.check('Hii', 10000).then(function() {
     .to(".slide-12 .proj-frame", 10, { rotation: -1, y: -10 })
 
     .to(".slide-12", 8, { opacity: 0, display: 'none' }, '=32')
+    .addLabel('s13')
     .to(".slide-13", 8, { opacity: 1, display: 'flex' }, '-=8')
 
     .fromTo(".slide-13 .proj-frame", 10, { opacity: 0, y: 90, rotation: 2 }, { opacity: 1, y: 0, rotation: 0 })
@@ -195,6 +209,7 @@ observer.check('Hii', 10000).then(function() {
     .to(".slide-13 .proj-frame", 10, { rotation: -1, y: -10 })
 
     .to(".slide-13", 8, { opacity: 0, display: 'none' }, '=32')
+    .addLabel('s14')
     .to(".slide-14", 8, { opacity: 1, display: 'flex' }, '-=8')
 
     .fromTo(".slide-14 .proj-frame", 10, { opacity: 0, y: 90, rotation: 2 }, { opacity: 1, y: 0, rotation: 0 })
@@ -209,6 +224,7 @@ observer.check('Hii', 10000).then(function() {
     .to(".slide-14 .proj-frame", 10, { rotation: -1, y: -10 })
 
     .to(".slide-14", 8, { opacity: 0, display: 'none' }, '=32')
+    .addLabel('s15')
     .to(".slide-15", 8, { opacity: 1, display: 'flex' }, '-=8')
 
     .fromTo(".slide-15 .proj-frame", 10, { opacity: 0, y: 90, rotation: 2 }, { opacity: 1, y: 0, rotation: 0 })
@@ -222,6 +238,7 @@ observer.check('Hii', 10000).then(function() {
     .to(".slide-15 .proj-frame", 10, { rotation: -1, y: -10 })
 
     .to(".slide-15", 8, { opacity: 0, display: 'none' }, '=32')
+    .addLabel('s16')
     .to(".slide-16", 8, { opacity: 1, display: 'flex' }, '-=8')
 
     .fromTo(".slide-16 .proj-frame", 10, { opacity: 0, y: 90, rotation: 2 }, { opacity: 1, y: 0, rotation: 0 })
@@ -235,6 +252,7 @@ observer.check('Hii', 10000).then(function() {
     .to(".slide-16 .proj-frame", 10, { rotation: -1, y: -10 })
 
     .to(".slide-16", 8, { opacity: 0, display: 'none' }, '=32')
+    .addLabel('s17')
     .to(".slide-17", 8, { opacity: 1, display: 'flex' }, '-=8')
 
     .fromTo(".slide-17 .proj-frame", 10, { opacity: 0, y: 90, rotation: 2 }, { opacity: 1, y: 0, rotation: 0 })
@@ -248,6 +266,7 @@ observer.check('Hii', 10000).then(function() {
     .to(".slide-17 .proj-frame", 10, { rotation: -1, y: -10 })
 
     .to(".slide-17", 8, { opacity: 0, display: 'none' }, '=32')
+    .addLabel('s18')
     .to(".slide-18", 8, { opacity: 1, display: 'flex' }, '-=8')
 
     .fromTo(".slide-18 .proj-frame", 10, { opacity: 0, y: 90, rotation: 2 }, { opacity: 1, y: 0, rotation: 0 })
@@ -262,6 +281,7 @@ observer.check('Hii', 10000).then(function() {
     .to(".slide-18 .proj-frame", 10, { rotation: -1, y: -10 })
 
     .to(".slide-18", 8, { opacity: 0, display: 'none' }, '=32')
+    .addLabel('s19')
     .to(".slide-19", 8, { opacity: 1, display: 'flex' }, '-=8')
 
     .to(".slide-19 .toolkit-orbit", 10, { opacity: 1 })
@@ -275,6 +295,7 @@ observer.check('Hii', 10000).then(function() {
     .to(".slide-19", 8, { opacity: 0, display: 'none' }, '=32')
 
     .addLabel('ch-career')
+    .addLabel('s20')
     .to(".slide-20", 8, { opacity: 1, display: 'flex' }, '-=8')
 
     .fromTo(".slide-20 .jaunt-phone", 10, { opacity: 0, y: 90, rotation: 4 }, { opacity: 1, y: 0, rotation: 0 })
@@ -289,6 +310,7 @@ observer.check('Hii', 10000).then(function() {
     .to(".slide-20 .callout:nth-of-type(4)", 8, { opacity: 1, left: '4%' })
 
     .to(".slide-20", 8, { opacity: 0, display: 'none' }, '=32')
+    .addLabel('s21')
     .to(".slide-21", 8, { opacity: 1, display: 'flex' }, '-=8')
 
     .fromTo(".slide-21 img:nth-of-type(2)", 10, { opacity: 0, y: 60 }, { opacity: 1, y: 0 })
@@ -301,6 +323,7 @@ observer.check('Hii', 10000).then(function() {
     .to(".slide-21 .callout:nth-of-type(4)", 8, { opacity: 1, left: '4%' })
 
     .to(".slide-21", 8, { opacity: 0, display: 'none' }, '=32')
+    .addLabel('s22')
     .to(".slide-22", 8, { opacity: 1, display: 'flex' }, '-=8')
 
     .to(".slide-22 .callout:nth-of-type(1)", 8, { opacity: 1, left: '6%' })
@@ -314,6 +337,7 @@ observer.check('Hii', 10000).then(function() {
     .to(".slide-22 img:nth-of-type(7)", 8, { opacity: 1 })
 
     .to(".slide-22", 8, { opacity: 0, display: 'none' }, '=32')
+    .addLabel('s23')
     .to(".slide-23", 8, { opacity: 1, display: 'flex' }, '-=8')
 
     .to(".slide-23 .callout:nth-of-type(1)", 8, { opacity: 1, left: '6%' })
@@ -324,6 +348,7 @@ observer.check('Hii', 10000).then(function() {
     .to(".slide-23 .callout:nth-of-type(3)", 8, { opacity: 1, left: '4%' })
 
     .to(".slide-23", 8, { opacity: 0, display: 'none' }, '=32')
+    .addLabel('s24')
     .to(".slide-24", 8, { opacity: 1, display: 'flex' }, '-=8')
 
     .to(".slide-24 .callout:nth-of-type(1)", 8, { opacity: 1, left: '6%' })
@@ -332,6 +357,7 @@ observer.check('Hii', 10000).then(function() {
     .to(".slide-24 img:nth-of-type(3)", 8, { opacity: 1 }, '-=8')
 
     .to(".slide-24", 8, { opacity: 0, display: 'none' }, '=32')
+    .addLabel('s25')
     .to(".slide-25", 8, { opacity: 1, display: 'flex' }, '-=8')
 
     .to(".slide-25 img:nth-of-type(2)", 8, { transform: 'translate3d(0, 0, 0)', opacity: 1 })
@@ -346,6 +372,7 @@ observer.check('Hii', 10000).then(function() {
     .to(".slide-25 img:nth-of-type(3)", 8, { left: '50%' })
 
     .to(".slide-25", 8, { opacity: 0, display: 'none' }, '=32')
+    .addLabel('s26')
     .to(".slide-26", 8, { opacity: 1, display: 'flex' }, '-=8')
 
     .to(".slide-26 img:nth-of-type(1)", 8, { top: '10rem', opacity: 1 })
@@ -353,6 +380,7 @@ observer.check('Hii', 10000).then(function() {
     .to(".slide-26 .callout:nth-of-type(2)", 8, { opacity: 1, left: '8%' })
 
     .to(".slide-26", 8, { opacity: 0, display: 'none' }, '=32')
+    .addLabel('s27')
     .to(".slide-27", 8, { opacity: 1, display: 'flex' }, '-=8')
 
     .to(".slide-27 img:nth-of-type(2)", 8, { opacity: 1 })
@@ -363,6 +391,7 @@ observer.check('Hii', 10000).then(function() {
     .to(".slide-27 .callout:nth-of-type(3)", 8, { opacity: 1, left: '2%' })
 
     .to(".slide-27", 8, { opacity: 0, display: 'none' }, '=32')
+    .addLabel('s28')
     .to(".slide-28", 8, { opacity: 1, display: 'flex' }, '-=8')
 
     .to(".slide-28 .callout:nth-of-type(1)", 8, { opacity: 1, left: '8%' })
@@ -370,6 +399,7 @@ observer.check('Hii', 10000).then(function() {
     .to(".slide-28 .callout:nth-of-type(2)", 8, { opacity: 1, left: '6%' })
 
     .to(".slide-28", 8, { opacity: 0, display: 'none' }, '=32')
+    .addLabel('s29')
     .to(".slide-29", 8, { opacity: 1, display: 'flex' }, '-=8')
 
     .to(".slide-29 .callout:nth-of-type(1)", 8, { opacity: 1, left: '8%' })
@@ -380,6 +410,7 @@ observer.check('Hii', 10000).then(function() {
 
     .to(".slide-29", 8, { opacity: 0, display: 'none' }, '=32')
     .addLabel('ch-education')
+    .addLabel('s30')
     .to(".slide-30", 8, { opacity: 1, display: 'flex' }, '-=8')
 
     .fromTo(".slide-30 img:nth-of-type(2)", 16, { top: '-48%', opacity: 0, rotationY: 0 }, { top: '2%', opacity: 1, rotationY: 360, ease: 'none' })
@@ -390,6 +421,7 @@ observer.check('Hii', 10000).then(function() {
     .to(".slide-30 .callout:nth-of-type(3)", 8, { opacity: 1, left: '4%' })
 
     .to(".slide-30", 8, { opacity: 0, display: 'none' }, '=32')
+    .addLabel('s31')
     .to(".slide-31", 8, { opacity: 1, display: 'flex' }, '-=8')
 
     .to(".slide-31 img:nth-of-type(2)", 8, { top: 0, opacity: 1 })
@@ -397,6 +429,7 @@ observer.check('Hii', 10000).then(function() {
     .to(".slide-31 .callout:nth-of-type(2)", 8, { opacity: 1, left: '6%' })
 
     .to(".slide-31", 8, { opacity: 0, display: 'none' }, '=32')
+    .addLabel('s32')
     .to(".slide-32", 8, { opacity: 1, display: 'flex' }, '-=8')
 
     .to(".slide-32 img:nth-of-type(2)", 16, { top: '0', opacity: 1 })
@@ -406,6 +439,7 @@ observer.check('Hii', 10000).then(function() {
 
     .to(".slide-32", 8, { opacity: 0, display: 'none' }, '=32')
     .addLabel('ch-contact')
+    .addLabel('s33')
     .to(".slide-33", 8, { opacity: 1, display: 'flex' }, '-=8')
 
     .to(".slide-33 .card", 8, { transform: 'perspective(400px)', opacity: 1 })
@@ -482,6 +516,7 @@ observer.check('Hii', 10000).then(function() {
       }
     });
   }
+  var lastActiveSlide = 0;
   function syncFromDom() {
     var best = null, bestOp = 0;
     allSlides.forEach(function(sl) {
@@ -489,7 +524,14 @@ observer.check('Hii', 10000).then(function() {
       var o = +getComputedStyle(sl).opacity;
       if (o > bestOp) { bestOp = o; best = sl; }
     });
-    if (best) syncSlideA11y(+best.className.match(/slide-(\d+)/)[1]);
+    if (best) {
+      var n = +best.className.match(/slide-(\d+)/)[1];
+      syncSlideA11y(n);
+      if (n !== lastActiveSlide) {
+        lastActiveSlide = n;
+        if (SLUGS[n]) history.replaceState(null, '', '#/' + SLUGS[n]);
+      }
+    }
   }
   if (scene) {
     scene.on('progress', function(e) {
@@ -500,26 +542,61 @@ observer.check('Hii', 10000).then(function() {
     syncSlideA11y(1);
     setChapter(0);
   }
+  function jumpToSlide(n, instant) {
+    if (reducedMotion) {
+      var target = document.querySelector('.slide-' + n);
+      if (target) target.scrollIntoView({ behavior: 'auto' });
+      return;
+    }
+    var t = animation.getLabelTime('s' + n);
+    if (t == null) return;
+    var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    var y = scene.scrollOffset() + ((t + 30) / animation.duration()) * maxScroll;
+    window.scrollTo({ top: y, behavior: instant ? 'auto' : 'smooth' });
+  }
+  var chapterSlides = { start: 1, 'ch-projects': 6, 'ch-career': 20, 'ch-education': 30, 'ch-contact': 33 };
   chapterButtons.forEach(function(btn) {
     btn.addEventListener('click', function() {
       var key = btn.dataset.chapter;
       if (reducedMotion) {
-        var slideMap = { start: 1, 'ch-projects': 6, 'ch-career': 20, 'ch-education': 30, 'ch-contact': 33 };
-        var target = document.querySelector('.slide-' + slideMap[key]);
-        if (target) target.scrollIntoView({ behavior: 'auto' });
         chapters.forEach(function(ch) {
           var on = ch.key === key || ch.label === key;
           if (on && chapterLabel) chapterLabel.textContent = ch.name;
           chapterButtons.forEach(function(b) { b.classList.toggle('active', b.dataset.chapter === key); });
         });
-        return;
       }
-      if (key === 'start') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
-      var t = animation.getLabelTime(key);
-      if (t == null) return;
-      var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      var y = scene.scrollOffset() + ((t + 30) / animation.duration()) * maxScroll;
-      window.scrollTo({ top: y, behavior: 'smooth' });
+      jumpToSlide(chapterSlides[key] || 1, false);
+    });
+  });
+  function jumpFromHash() {
+    var slug = (window.location.hash || '').replace(/^#\/?/, '');
+    var n = SLUGS.indexOf(slug);
+    if (n > 0) jumpToSlide(n, true);
+  }
+  window.addEventListener('hashchange', jumpFromHash);
+  if (window.location.hash) setTimeout(jumpFromHash, 80);
+  document.querySelectorAll('.proj-copy').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var url = window.location.origin + window.location.pathname + '#/' + btn.dataset.slug;
+      function done() {
+        var oldText = btn.textContent;
+        btn.textContent = 'Copied \u2713';
+        setTimeout(function() { btn.textContent = oldText; }, 1600);
+      }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = url;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(done, fallback);
+      } else {
+        fallback();
+      }
     });
   });
 
