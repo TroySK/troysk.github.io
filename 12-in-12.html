@@ -93,25 +93,11 @@
   <div class="share">
     <a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.troysk.com%2F12-in-12.html&amp;via=troysk704&amp;text=12%20products%20in%2012%20months%20—%20one%20launch%20a%20month%20through%202026%2C%20built%20with%20AI&amp;hashtags=buildinpublic,indiehackers" target="_blank" rel="noopener">Share on X</a>
     <a href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3A%2F%2Fwww.troysk.com%2F12-in-12.html&amp;title=12%20Products%20in%2012%20Months&amp;summary=One%20launch%20a%20month%20through%202026%2C%20enabled%20by%20AI." target="_blank" rel="noopener">Share on LinkedIn</a>
-    <button type="button" id="copyStoryLink">Copy link</button>
   </div>
 
   <div class="cta">
     <p><strong>Want something like this built?</strong> <a href="mailto:t@troysk.com?subject=Let%27s%20build%20something">Let’s talk — t@troysk.com</a> · or read the full <a href="/resume.html">text résumé</a> / <a href="/Resume.pdf">PDF</a>.</p>
   </div>
 </main>
-<script>
-  document.getElementById('copyStoryLink').addEventListener('click', function() {
-    var url = 'https://www.troysk.com/12-in-12.html';
-    function done() {
-      var btn = document.getElementById('copyStoryLink');
-      btn.textContent = 'Copied ✓';
-      setTimeout(function() { btn.textContent = 'Copy link'; }, 1600);
-    }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(done, done);
-    } else { done(); }
-  });
-</script>
 </body>
 </html>

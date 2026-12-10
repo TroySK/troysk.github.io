@@ -654,30 +654,6 @@ observer.check('Hii', 10000).then(function() {
   window.addEventListener('hashchange', jumpFromHash);
   if (window.location.hash) setTimeout(jumpFromHash, 80);
   window.addEventListener('load', function() { if (window.scrollY < 10) jumpFromHash(); });
-  document.querySelectorAll('.proj-copy').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      var url = window.location.origin + window.location.pathname + '#/' + btn.dataset.slug;
-      function done() {
-        var oldText = btn.textContent;
-        btn.textContent = 'Copied \u2713';
-        setTimeout(function() { btn.textContent = oldText; }, 1600);
-      }
-      function fallback() {
-        var ta = document.createElement('textarea');
-        ta.value = url;
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); } catch (e) {}
-        document.body.removeChild(ta);
-        done();
-      }
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(url).then(done, fallback);
-      } else {
-        fallback();
-      }
-    });
-  });
 
   {
     var depthFired = {};
