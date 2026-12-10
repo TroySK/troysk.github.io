@@ -482,6 +482,15 @@ observer.check('Hii', 10000).then(function() {
     animation.pause();
     animation.clear();
     cleanupStatic();
+    var slideObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(en) {
+        if (en.isIntersecting) {
+          var on = +en.target.className.match(/slide-(\d+)/)[1];
+          if (window.plausible && SLUGS[on]) window.plausible('Slide View', { props: { slide: SLUGS[on] } });
+        }
+      });
+    }, { threshold: 0.6 });
+    document.querySelectorAll('.slide').forEach(function(sl) { slideObserver.observe(sl); });
   }
 
   var progressBar = document.getElementById('resumeProgressBar');
@@ -538,6 +547,7 @@ observer.check('Hii', 10000).then(function() {
       if (n !== lastActiveSlide) {
         lastActiveSlide = n;
         if (SLUGS[n]) history.replaceState(null, '', '#/' + SLUGS[n]);
+        if (window.plausible && SLUGS[n]) window.plausible('Slide View', { props: { slide: SLUGS[n] } });
         preloadAround(n);
       }
     }
