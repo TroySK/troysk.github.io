@@ -185,6 +185,18 @@
       left: 3rem;
     }
 
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
     .slide-1 {
       background-color: #F6D1CB;
       display: flex;
@@ -280,7 +292,7 @@
             <p>Please scroll to begin...</p>
           </div>
           <div class="callout" style="top:2rem;left:100%;">
-            <h1 style="font-size:3rem;">Hii</h1>
+            <p style="font-size:3rem;">Hii</p>
           </div>
           <div class="callout inverted" style="top:7rem;">
             <p>I'm Troy.</p>
@@ -297,6 +309,7 @@
         </div>
       </section>
       <section class="slide slide-2" aria-hidden="true">
+        <h2 class="sr-only">My résumé — an interactive scrollytelling story</h2>
         <img src="images/resume-bg.svg" alt="My Resume" style="top:0;">
         <img src="images/resume-system.svg" alt="My Resume" style="height:50%;top:0;">
         <img src="images/resume-front.svg" alt="My Resume" style="opacity:0;top:0;">
@@ -309,6 +322,7 @@
         <img src="images/resume.svg" alt="My Resume" style="height:5%;opacity:0;top:50%;">
       </section>
       <section class="slide slide-3" aria-hidden="true">
+        <h2 class="sr-only">Engineer and designer — frontend, backend and AI-assisted development</h2>
         <img src="images/developer-bg.svg" alt="I'm a developer" style="z-index:2;top:0;">
         <img src="images/developer-systems.svg" alt="I'm a developer" style="z-index:3;top:-75%;opacity:0;">
         <img src="images/developer-code.svg" alt="I'm a developer" style="z-index:4;opacity:0;top:0;">
@@ -333,6 +347,7 @@
         <img src="images/developer-mockup.svg" alt="I'm a developer" style="z-index:4;top:-75%;opacity:0;">
       </section>
       <section class="slide slide-4" aria-hidden="true">
+        <h2 class="sr-only">Designer — prototypes, gorgeous UX, responsive and data-driven design</h2>
         <img src="images/designer-main-bg.svg" alt="I'm a designer" style="top:0;">
         <img src="images/color-guide.svg" alt="I'm a designer" style="width:10%;left:30%;top:0;opacity:0;    margin-left:inherit;height:initial;">
         <img src="images/sketch-pen.svg" alt="I'm a designer" style="width:10%;right:10%;bottom:0;opacity:0;    margin-left:inherit;height:initial;left:initial;">
@@ -356,6 +371,7 @@
         </div>
       </section>
       <section class="slide slide-5" aria-hidden="true">
+        <h2 class="sr-only">Data-driven — event tracking, analytics insight and A/B testing for conversions</h2>
         <img src="images/data-bg.svg" alt="I'm data-driven" style="top:0;">
         <img src="images/data-report.svg" alt="I'm data-driven" style="height:320%;left: -24%;width:236%;opacity:0;top:-120%;">
         <img src="images/data-charts.svg" alt="I'm data-driven" style="height:300%;left: 0;width:269%;opacity:0;top:-100%;">
@@ -381,6 +397,7 @@
       </section>
       
             <section class="slide slide-6" aria-hidden="true">
+        <h2 class="sr-only">2026: one product launched every month with AI</h2>
         <img src="images/intro2026-bg.svg" alt="2026 — one launch a month" style="top:0;">
         <img class="intro-sun" src="images/intro2026-sun.svg" alt="" style="opacity:0;left:52%;bottom:15%;width:27rem;height:auto;margin-left:0;top:auto;">
         <img class="intro-motif" src="images/intro2026-motif.svg" alt="" style="opacity:0;left:6%;bottom:5%;width:27rem;height:auto;margin-left:0;top:auto;">
@@ -400,6 +417,7 @@
         </div>
       </section>
       <section class="slide slide-7" aria-hidden="true">
+        <h2 class="sr-only">ScreenRecord.in — free screen recorder in the browser, no install (January 2026)</h2>
         <img src="images/screenrecord-bg.svg" alt="ScreenRecord.in" style="top:0;">
         <img class="proj-motif" src="images/screenrecord-motif.svg" alt="" style="opacity:0;left:2%;bottom:4%;width:25rem;height:auto;margin-left:0;top:auto;">
         <div class="proj-browser">
@@ -423,6 +441,7 @@
         </div>
       </section>
       <section class="slide slide-8" aria-hidden="true">
+        <h2 class="sr-only">TenMinuteDate.com — video-first dating, ten minutes at a time (February 2026)</h2>
         <img src="images/tenminutedate-bg.svg" alt="TenMinuteDate.com" style="top:0;">
         <img class="proj-motif" src="images/tenminutedate-motif.svg" alt="" style="opacity:0;right:2%;left:auto;bottom:4%;width:25rem;height:auto;margin-left:0;top:auto;">
         <div class="proj-browser" style="left:4%;right:auto;">
@@ -446,6 +465,7 @@
         </div>
       </section>
       <section class="slide slide-9" aria-hidden="true">
+        <h2 class="sr-only">AuctionChai.com — B2B live tea auctions from Darjeeling and Dooars, India (March 2026)</h2>
         <img src="images/auctionchai-bg.svg" alt="AuctionChai.com" style="top:0;">
         <img class="proj-motif" src="images/auctionchai-motif.svg" alt="" style="opacity:0;left:2%;bottom:4%;width:25rem;height:auto;margin-left:0;top:auto;">
         <div class="proj-browser">
@@ -469,6 +489,7 @@
         </div>
       </section>
       <section class="slide slide-10" aria-hidden="true">
+        <h2 class="sr-only">OnlineFreeInvoiceGenerator.com — free professional PDF invoices, client-side (April 2026)</h2>
         <img src="images/onlinefreeinvoice-bg.svg" alt="OnlineFreeInvoiceGenerator.com" style="top:0;">
         <img class="proj-motif" src="images/onlinefreeinvoice-motif.svg" alt="" style="opacity:0;left:2%;bottom:4%;width:25rem;height:auto;margin-left:0;top:auto;">
         <div class="proj-frame proj-tablet" style="">
@@ -491,6 +512,7 @@
         </div>
       </section>
       <section class="slide slide-11" aria-hidden="true">
+        <h2 class="sr-only">SelfHostedApp.com — self-host your digital life: Docker, Linux, backups, privacy (May 2026)</h2>
         <img src="images/selfhostedapp-bg.svg" alt="SelfHostedApp.com" style="top:0;">
         <img class="proj-motif" src="images/selfhostedapp-motif.svg" alt="" style="opacity:0;right:2%;left:auto;bottom:4%;width:25rem;height:auto;margin-left:0;top:auto;">
         <div class="proj-frame proj-browser" style="left:4%;right:auto;">
@@ -514,6 +536,7 @@
         </div>
       </section>
       <section class="slide slide-12" aria-hidden="true">
+        <h2 class="sr-only">XRecommend.com — hybrid search and recommendations API, embeddings + BM25 (June 2026)</h2>
         <img src="images/xrecommend-bg.svg" alt="XRecommend.com" style="top:0;">
         <img class="proj-motif" src="images/xrecommend-motif.svg" alt="" style="opacity:0;left:2%;bottom:4%;width:25rem;height:auto;margin-left:0;top:auto;">
         <div class="proj-frame proj-browser" style="">
@@ -537,6 +560,7 @@
         </div>
       </section>
       <section class="slide slide-13" aria-hidden="true">
+        <h2 class="sr-only">ConvertAudioVideo.com — free browser-based audio and video converter with FFmpeg.wasm (July 2026)</h2>
         <img src="images/convertaudiovideo-bg.svg" alt="ConvertAudioVideo.com" style="top:0;">
         <img class="proj-motif" src="images/convertaudiovideo-motif.svg" alt="" style="opacity:0;right:2%;left:auto;bottom:4%;width:25rem;height:auto;margin-left:0;top:auto;">
         <div class="proj-frame proj-tablet" style="left:4%;right:auto;">
@@ -559,6 +583,7 @@
         </div>
       </section>
       <section class="slide slide-14" aria-hidden="true">
+        <h2 class="sr-only">AIPhotoEditorApp.com — free on-device photo tools, zero uploads (August 2026)</h2>
         <img src="images/aiphotoeditor-bg.svg" alt="AIPhotoEditorApp.com" style="top:0;">
         <img class="proj-motif" src="images/aiphotoeditor-motif.svg" alt="" style="opacity:0;left:2%;bottom:4%;width:25rem;height:auto;margin-left:0;top:auto;">
         <div class="proj-frame proj-browser" style="">
@@ -582,6 +607,7 @@
         </div>
       </section>
       <section class="slide slide-15" aria-hidden="true">
+        <h2 class="sr-only">UnhurriedMeditation.com — ten guided meditations in six languages (September 2026)</h2>
         <img src="images/unhurriedmeditation-bg.svg" alt="UnhurriedMeditation.com" style="top:0;">
         <img class="proj-motif" src="images/unhurriedmeditation-motif.svg" alt="" style="opacity:0;right:2%;left:auto;bottom:4%;width:25rem;height:auto;margin-left:0;top:auto;">
         <div class="proj-frame proj-phone" style="left:4%;right:auto;">
@@ -604,6 +630,7 @@
         </div>
       </section>
       <section class="slide slide-16" aria-hidden="true">
+        <h2 class="sr-only">RepsCounter.com — count reps with your phone camera, on-device AI (October 2026)</h2>
         <img src="images/repscounter-bg.svg" alt="RepsCounter.com" style="top:0;">
         <img class="proj-motif" src="images/repscounter-motif.svg" alt="" style="opacity:0;left:2%;bottom:4%;width:25rem;height:auto;margin-left:0;top:auto;">
         <div class="proj-frame proj-phone" style="">
@@ -626,6 +653,7 @@
         </div>
       </section>
       <section class="slide slide-17" aria-hidden="true">
+        <h2 class="sr-only">SquareFeetCalculator.troysk.com — square feet calculator room area and materials app (November 2026)</h2>
         <img src="images/squarefeet-bg.svg" alt="SquareFeetCalculator.troysk.com" style="top:0;">
         <img class="proj-motif" src="images/squarefeet-motif.svg" alt="" style="opacity:0;right:2%;left:auto;bottom:4%;width:25rem;height:auto;margin-left:0;top:auto;">
         <div class="proj-frame proj-phone" style="left:4%;right:auto;">
@@ -648,6 +676,7 @@
         </div>
       </section>
       <section class="slide slide-18" aria-hidden="true">
+        <h2 class="sr-only">1000TrueFans.xyz — fans pay creators directly in USDC on Base (December 2026)</h2>
         <img src="images/truefans-bg.svg" alt="1000TrueFans.xyz" style="top:0;">
         <img class="proj-motif" src="images/truefans-motif.svg" alt="" style="opacity:0;left:2%;bottom:4%;width:25rem;height:auto;margin-left:0;top:auto;">
         <div class="proj-frame proj-browser" style="width:58rem;">
@@ -671,6 +700,7 @@
         </div>
       </section>
       <section class="slide slide-19" aria-hidden="true">
+        <h2 class="sr-only">2025 toolkit — Ruby, JavaScript, Python, Rails, React, AI tools and DevOps</h2>
         <img src="images/toolkit-bg.svg" alt="My 2025 toolkit" style="top:0;">
         <svg class="toolkit-orbit" viewBox="0 0 800 800" xmlns="http://www.w3.org/2000/svg" aria-label="Skills orbit">
           <g id="tk-spin">
@@ -713,6 +743,7 @@
         </div>
       </section>
       <section class="slide slide-20" aria-hidden="true">
+        <h2 class="sr-only">Jaunt.com — founding engineer, PWA and AI document stack (2024 to 2025)</h2>
         <img src="images/jaunt-bg.svg" alt="Jaunt.com — Founding Engineer" style="top:0;">
         <img src="images/jaunt-pdf.svg" alt="Infinitely scalable PDF conversion" style="opacity:0;left:15%;bottom:2%;width:37rem;height:auto;margin-left:0;top:auto;">
         <img src="images/jaunt-ai.svg" alt="AI document stack" style="opacity:0;left:6%;bottom:29%;width:26rem;height:auto;margin-left:0;top:auto;">
@@ -738,6 +769,7 @@
         </div>
       </section>
       <section class="slide slide-21" aria-hidden="true">
+        <h2 class="sr-only">IPinfo.io — web product owner, growing ARR from $1.75M to $5M (2020 to 2021)</h2>
         <img src="images/ipinfo-bg.svg" alt="IPinfo.io — Web Product Owner" style="top:0;">
         <img src="images/ipinfo-team.svg" alt="Remote product team" style="opacity:0;left:2%;bottom:13%;width:31rem;height:auto;margin-left:0;top:auto;">
         <div class="arr-chart">
@@ -766,6 +798,7 @@
         </div>
       </section>
       <section class="slide slide-22" aria-hidden="true">
+        <h2 class="sr-only">Independent consultant since 2015 — over 30 client projects</h2>
         <img src="images/consultant.svg" alt="I'm a consultant" style="top:0;">
         <img src="images/consultant-front.svg" alt="I'm a consultant" style="opacity:0;top:0;">
         <img src="images/consultant-sourceeasy.svg" alt="I'm a consultant" style="opacity:0;top:0;">
@@ -786,6 +819,7 @@
         </div>
       </section>
       <section class="slide slide-23" aria-hidden="true">
+        <h2 class="sr-only">Consulting highlights — Happied, Builder.ai, MapleNest, Tripoto, FreshMonk, Mobovida, ModishStore, UsabilityHub</h2>
         <img src="images/clients-bg.svg" alt="Consulting clients" style="top:0;">
         <div class="clients-big">30+<span>projects &amp; counting</span></div>
         <div class="client-grid">
@@ -811,6 +845,7 @@
         </div>
       </section>
       <section class="slide slide-24" aria-hidden="true">
+        <h2 class="sr-only">QREOH — co-founded e-commerce marketplace for Indian designers (2013 to 2015)</h2>
         <img src="images/qreoh.svg" alt="I built QREOH" style="top:0;">
         <img src="images/qreoh-logo.svg" alt="I built QREOH" style="opacity:0;top:0;transform: perspective(400px) rotate3d(1, 0, 0, 90deg);">
         <img src="images/qreoh-cloud.svg" alt="I built QREOH" style="opacity:0;top:0;">
@@ -824,6 +859,7 @@
         </div>
       </section>
       <section class="slide slide-25" aria-hidden="true">
+        <h2 class="sr-only">Solidry — co-founded 3D printing company (2013 to 2014)</h2>
         <img src="images/solidry.svg" alt="I built Solidry" style="top:0;">
         <img src="images/solidry-logo.png" alt="I built Solidry" style="top:0.5rem;width:262px;height:91px;margin-left:inherit;left:4rem;transform: translate3d(0, 100%, 0);opacity:0;">
         <img src="images/printer-head.svg" alt="I built Solidry" style="top:0;">
@@ -838,6 +874,7 @@
         </div>
       </section>
       <section class="slide slide-26" aria-hidden="true">
+        <h2 class="sr-only">LinkedIn — senior software engineer, analytics and integrations (2013 to 2014)</h2>
         <img src="images/linkedin-profile.svg" alt="I worked at LinkedIn" style="top:100%;opacity:0;height:initial;left:10%;width:80%;margin-left:initial;">
         <div class="callouts">
           <div class="callout" style="top:20rem;">
@@ -849,6 +886,7 @@
         </div>
       </section>
       <section class="slide slide-27" aria-hidden="true">
+        <h2 class="sr-only">SlideShare — software engineer, presentation players and A/B tested growth (2011 to 2012)</h2>
         <img src="images/slideshare-bg.svg" alt="I worked at SlideShare" style="top:0;">
         <img src="images/slideshare-presenter.svg" alt="I worked at SlideShare" style="opacity:0;top:0;">
         <img src="images/slideshare-screen.svg" alt="I worked at SlideShare" style="opacity:0;top:0;">
@@ -866,6 +904,7 @@
         </div>
       </section>
       <section class="slide slide-28" aria-hidden="true">
+        <h2 class="sr-only">Tata Consultancy Services — assistant systems engineer, cloud solutions for SMBs (2009 to 2011)</h2>
         <img src="images/tcs-bg.svg" alt="I worked at TCS" style="top:0;">
         <img src="images/tcs.svg" alt="I worked at TCS" style="width:20rem;padding: 12px;border-radius: 6px;height: initial;opacity:0;background: rgb(255, 255, 255);position:absolute;margin: auto;transform: perspective(400px) rotate3d(1, 0, 0, 90deg);left:50%;top:42%;">
         <div class="callouts">
@@ -878,6 +917,7 @@
         </div>
       </section>
       <section class="slide slide-29" aria-hidden="true">
+        <h2 class="sr-only">Freelance web developer — 100+ projects worldwide (2004 to 2009)</h2>
         <img src="images/freelancer-bg.svg" alt="I was a freelancer" style="top:0;">
         <img src="images/freelancer.svg" alt="I was a freelancer" style="opacity:0;top:0;">
         <img src="images/freelancer-messages.svg" alt="I was a freelancer" style="opacity:0;top:0;">
@@ -894,6 +934,7 @@
         </div>
       </section>
       <section class="slide slide-30" aria-hidden="true">
+        <h2 class="sr-only">Education — MCA from North Bengal University, #1 in university; BCA from Siliguri College, #1 in college</h2>
         <img src="images/education-bg.svg" alt="Education" style="top:0;">
         <img src="images/education-cap.svg" alt="Graduation cap" style="opacity:0;left:35%;top:-48%;width:38rem;height:auto;margin-left:0;">
         <img src="images/education-medals.svg" alt="Number one medals" style="opacity:0;left:55%;bottom:3%;width:34rem;height:auto;margin-left:0;top:auto;">
@@ -910,6 +951,7 @@
         </div>
       </section>
       <section class="slide slide-31" aria-hidden="true">
+        <h2 class="sr-only">About Shirsendu 'Troy' Karmakar — engineer, designer and product builder</h2>
         <img src="images/about-me-bg.svg" alt="Thats all about me" style="top:0;">
         <img src="images/about-resume.svg" alt="Thats all about me" style="opacity:0;top:100%;">
         <div class="callouts">
@@ -922,6 +964,7 @@
         </div>
       </section>
       <section class="slide slide-32" aria-hidden="true">
+        <h2 class="sr-only">What's next — Troy is looking for his next opportunity</h2>
         <img src="images/rocket-bg.svg" alt="Hire me" style="left:0;margin-left:inherit;width:initial;top:0;">
         <img src="images/rocket.svg" alt="Hire me" style="top:100%;opacity:0;">
         <div class="callouts">
