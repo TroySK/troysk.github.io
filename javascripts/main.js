@@ -628,6 +628,7 @@ observer.check('Hii', 10000).then(function() {
   }
   window.addEventListener('hashchange', jumpFromHash);
   if (window.location.hash) setTimeout(jumpFromHash, 80);
+  window.addEventListener('load', function() { if (window.scrollY < 10) jumpFromHash(); });
   document.querySelectorAll('.proj-copy').forEach(function(btn) {
     btn.addEventListener('click', function() {
       var url = window.location.origin + window.location.pathname + '#/' + btn.dataset.slug;

@@ -536,6 +536,13 @@ body.fonts-loaded {
   .proj-tablet { width: 43rem; top: 28%; }
   .proj-tablet .proj-screen { height: 29rem; }
 }
+@media (max-width: 1100px) {
+  .proj-month { top: 3.9rem; }
+  .proj-copy { top: 3.9rem; }
+  .proj-browser { top: 15%; }
+  .proj-tablet { top: 16%; }
+  .proj-phone { top: 15%; }
+}
 @media (max-width: 600px) {
   .proj-browser { width: 43rem; top: 30%; right: 1%; }
   .proj-screen { height: 30rem; }
