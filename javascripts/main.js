@@ -453,7 +453,7 @@ observer.check('Hii', 10000).then(function() {
     .to(".slide-33 .callout:nth-of-type(5)", 8, { opacity: 1, left: '6%' });
 
   function cleanupStatic() {
-    document.querySelectorAll('.slide img, .slide .callout, .slide .proj-frame, .slide .proj-browser, .slide .proj-phone, .slide .proj-tablet, .slide .client-chip, .slide .jp-card, .slide .arr-chart, .slide .toolkit-orbit, .slide .card, .slide .thought, .slide .tk-badge, .slide .tk-core, .slide .arr-bar, .slide .mchip, .slide .intro-star, .slide .intro-arc-path').forEach(function(el) {
+    document.querySelectorAll('.slide img, .slide .callout, .slide .proj-frame, .slide .proj-browser, .slide .proj-phone, .slide .proj-tablet, .slide .client-chip, .slide .jp-card, .slide .arr-chart, .slide .toolkit-orbit, .slide .card, .slide .thought, .slide .tk-badge, .slide .tk-core, .slide .arr-bar, .slide .mchip, .slide .intro-star, .slide .intro-arc-path, .slide .proj-month').forEach(function(el) {
       el.style.opacity = '1';
       el.style.transform = 'none';
       if (el.removeAttribute) el.removeAttribute('transform');
