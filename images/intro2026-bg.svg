@@ -1,1 +1,28 @@
-<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="solid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2D8F1"/><stop offset="0.55" stop-color="#EBCBEF"/><stop offset="1" stop-color="#E6C6EE"/></linearGradient></defs><rect width="1200" height="800" fill="url(#solid)"/><g><circle cx="1090" cy="66" r="6" fill="#fff" opacity="0.5"/><circle cx="1132" cy="96" r="4" fill="#C99BD6" opacity="0.45"/><circle cx="1048" cy="104" r="4" fill="#fff" opacity="0.4"/><circle cx="1116" cy="140" r="5" fill="#fff" opacity="0.35"/><circle cx="1072" cy="152" r="3" fill="#C99BD6" opacity="0.4"/><circle cx="1148" cy="52" r="3" fill="#fff" opacity="0.45"/><circle cx="84" cy="712" r="5" fill="#fff" opacity="0.45"/><circle cx="126" cy="742" r="3.5" fill="#C99BD6" opacity="0.4"/><circle cx="56" cy="754" r="3" fill="#fff" opacity="0.4"/><circle cx="150" cy="700" r="3" fill="#fff" opacity="0.35"/></g><g fill="#fff" opacity="0.55"><path d="M1016 210l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z"/><path d="M184 300l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2z"/></g></svg>
+<svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="solid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F2D8F1"/>
+      <stop offset="0.55" stop-color="#EBCBEF"/>
+      <stop offset="1" stop-color="#E6C6EE"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#solid)"/>
+
+  <!-- very minor graphics: faint dot clusters in opposite corners -->
+  <g>
+    <circle cx="1090" cy="66" r="6" fill="#FFFFFF" opacity="0.5"/>
+    <circle cx="1132" cy="96" r="4" fill="#C99BD6" opacity="0.45"/>
+    <circle cx="1048" cy="104" r="4" fill="#FFFFFF" opacity="0.4"/>
+    <circle cx="1116" cy="140" r="5" fill="#FFFFFF" opacity="0.35"/>
+    <circle cx="1072" cy="152" r="3" fill="#C99BD6" opacity="0.4"/>
+    <circle cx="1148" cy="52" r="3" fill="#FFFFFF" opacity="0.45"/>
+    <circle cx="84" cy="712" r="5" fill="#FFFFFF" opacity="0.45"/>
+    <circle cx="126" cy="742" r="3.5" fill="#C99BD6" opacity="0.4"/>
+    <circle cx="56" cy="754" r="3" fill="#FFFFFF" opacity="0.4"/>
+    <circle cx="150" cy="700" r="3" fill="#FFFFFF" opacity="0.35"/>
+  </g>
+  <g fill="#FFFFFF" opacity="0.55">
+    <path d="M1016 210l2.5 7 7 2.5-7 2.5-2.5 7-2.5-7-7-2.5 7-2.5z"/>
+    <path d="M184 300l2 5.5 5.5 2-5.5 2-2 5.5-2-5.5-5.5-2 5.5-2z"/>
+  </g>
+</svg>
