@@ -497,6 +497,7 @@ observer.check('Hii', 10000).then(function() {
   }
 
   var progressBar = document.getElementById('resumeProgressBar');
+  var cssProgressBar = !!(window.CSS && CSS.supports('animation-timeline: scroll()'));
   var chapterLabel = document.getElementById('resumeChapterLabel');
   var chapterButtons = document.querySelectorAll('.resume-nav button[data-chapter]');
   var chapters = [
@@ -557,7 +558,7 @@ observer.check('Hii', 10000).then(function() {
   }
   if (scene) {
     scene.on('progress', function(e) {
-      if (progressBar) progressBar.style.transform = 'scaleX(' + e.progress + ')';
+      if (!cssProgressBar && progressBar) progressBar.style.transform = 'scaleX(' + e.progress + ')';
       setChapter(e.progress);
       syncFromProgress(e.progress);
     });

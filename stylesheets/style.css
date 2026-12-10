@@ -587,6 +587,16 @@ body.fonts-loaded {
   transform-origin: 0 50%;
   transform: scaleX(0);
 }
+@supports (animation-timeline: scroll()) {
+  .resume-progress-bar {
+    animation: resume-progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes resume-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
 .resume-nav {
   position: fixed;
   top: 0.5rem;
