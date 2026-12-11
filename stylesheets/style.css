@@ -649,7 +649,7 @@ body.fonts-loaded {
 .dial-nav .selector.active {
   transform: translate(var(--dial-glide), calc(-1 * var(--dial-glide)));
 }
-/* Tick points at the current chapter; hue follows the angle, as in the pen. */
+/* Chapter hue follows the active chapter, as in the pen. */
 .dial-nav .selector:has([data-chapter="start"].active) { --chapter-angle: 0deg; }
 .dial-nav .selector:has([data-chapter="ch-projects"].active) { --chapter-angle: 60deg; }
 .dial-nav .selector:has([data-chapter="ch-career"].active) { --chapter-angle: 120deg; }

@@ -249,6 +249,169 @@
       }
     }
 
+    /* Critical: dial widget (closed state). Mirrors the .dial-nav
+       section of stylesheets/style.css so the widget paints correctly
+       before the async stylesheet arrives; keep values in sync. */
+    @property --chapter-angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: true;
+    }
+    @property --scroll-progress {
+      syntax: "<number>";
+      initial-value: 0;
+      inherits: true;
+    }
+    .dial-nav {
+      --dial-size: 96px;
+      --chapter-angle: 0deg;
+      --inner-bg: hsl(0deg 0% 90.98%);
+      --outer-bg: hsl(223.81 0% 93%);
+      --border-bg: hsl(0deg 0% 85%);
+      --grey: hsl(0 0% 87%);
+      --cubic: cubic-bezier(0.44, -0.9, 0.31, 1.55);
+      --disc-shadow: rgba(0,0,0,0.125) 0 0 2px -0.5px, rgba(0,0,0,0.125) 0 1px 5px -1px, rgba(0,0,0,0.125) 0 4px 12px -1.5px, rgba(0,0,0,0.125) 0 9px 28px -2px, rgba(0,0,0,0.125) 0 24px 72px -2.5px;
+      position: fixed;
+      bottom: 0.9rem;
+      left: 0.75rem;
+      width: var(--dial-size);
+      height: var(--dial-size);
+      z-index: 99;
+      font-family: 'komika_displayregular', sans-serif;
+    }
+    .dial-nav .selector {
+      --dial-hue: calc(var(--chapter-angle) - 90deg);
+      --accent-on: hsl(var(--dial-hue) 100% 72%);
+      --accent-on-darker: hsl(var(--dial-hue) 98% 61%);
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: hsl(0 0% 95.69%);
+      box-shadow: inset rgba(0,0,0,0.13) 0 0 2px -1px, inset rgba(0,0,0,0.13) 0 2px 8px -2px, inset rgba(0,0,0,0.13) 0 8px 34px -2px;
+      transition: transform 0.45s var(--cubic), --chapter-angle 0.45s var(--cubic);
+      z-index: 0;
+    }
+    .dial-nav .dial-menu {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .dial-nav .dial-menu::before,
+    .dial-nav .dial-menu::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+    }
+    .dial-nav .dial-menu::before {
+      width: 90%;
+      height: 90%;
+      z-index: 0;
+      background: var(--inner-bg);
+      box-shadow: var(--disc-shadow);
+      transition: width 0.35s ease, height 0.35s ease, box-shadow 0.35s ease;
+    }
+    .dial-nav .dial-menu::after {
+      width: calc(100% + var(--dial-size) / 9);
+      height: calc(100% + var(--dial-size) / 9);
+      z-index: 1;
+      background: var(--border-bg);
+      box-shadow: 0 0 0 0 var(--outer-bg), var(--disc-shadow);
+      transition: width 0.35s var(--cubic) 0.05s, height 0.35s var(--cubic) 0.05s, box-shadow 0.35s ease;
+    }
+    .dial-nav .dial-menu li {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+    }
+    .dial-nav .dial-progress {
+      position: absolute;
+      inset: -9px;
+      border-radius: 50%;
+      z-index: 2;
+      pointer-events: none;
+      background: conic-gradient(var(--accent-on) calc(var(--scroll-progress) * 1%), rgb(18 54 94 / 0.22) 0);
+      -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+      mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+    }
+    @supports (animation-timeline: scroll()) {
+      .dial-nav .dial-progress {
+        animation: dial-progress linear both;
+        animation-timeline: scroll(root);
+      }
+    }
+    @keyframes dial-progress {
+      from { --scroll-progress: 0; }
+      to { --scroll-progress: 100; }
+    }
+    .dial-nav .selector::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      z-index: 4;
+      background-image: linear-gradient(to bottom, hsl(307deg 4% 94%), var(--grey));
+      box-shadow: 0 0 calc(var(--dial-size) / 30) rgb(0 0 0 / 0.3);
+      pointer-events: none;
+    }
+    .dial-nav .dial-knob {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+      transform: rotate(180deg);
+      transition: transform 0.45s var(--cubic);
+    }
+    .dial-nav .selector.is-scrolling .dial-knob {
+      transform: rotate(0deg);
+    }
+    .dial-nav .dial-knob::after {
+      content: "";
+      position: absolute;
+      top: 15px;
+      left: 50%;
+      width: 4px;
+      height: 13px;
+      margin-left: -2px;
+      border-radius: 99px;
+      background: linear-gradient(to bottom, hsl(0 90% 55%), hsl(0 85% 44%));
+      box-shadow: 0 0 1px rgb(0 0 0 / 40%), 0 0 2px 1px rgb(0 0 0 / 20%), inset 0 1px 2px hsl(0 100% 72%), inset 0 -1px 2px hsl(0 98% 61%), 0 0 4px hsl(0 100% 60%), 0 0 14px hsl(0 100% 55% / 0.45);
+      transition: background 0.3s ease, box-shadow 0.3s ease;
+    }
+    .dial-nav .selector.is-scrolling .dial-knob::after {
+      background: linear-gradient(to bottom, hsl(135 85% 48%), hsl(135 80% 36%));
+      box-shadow: 0 0 1px rgb(0 0 0 / 40%), 0 0 2px 1px rgb(0 0 0 / 20%), inset 0 1px 2px hsl(135 100% 68%), inset 0 -1px 2px hsl(135 95% 50%), 0 0 4px hsl(135 100% 55%), 0 0 16px hsl(135 100% 50% / 0.5);
+    }
+    .dial-nav .resume-nav-current {
+      position: absolute;
+      left: 50%;
+      top: 61%;
+      transform: translate(-50%, -50%);
+      z-index: 6;
+      pointer-events: none;
+      white-space: nowrap;
+      font-family: 'DotGothic16', monospace;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1;
+      color: #3f444b;
+      text-shadow: 0 1px 0 rgb(255 255 255 / 0.65);
+    }
+    @media (max-width: 600px) {
+      .dial-nav { --dial-size: 84px; bottom: 0.75rem; }
+      .dial-nav .resume-nav-current { font-size: 11px; }
+      .dial-nav .dial-progress { inset: -8px; }
+    }
+
     @font-face {
       font-family: 'komika_displayregular';
       src: url('/fonts/Komika_display-webfont.eot');
