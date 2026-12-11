@@ -501,19 +501,25 @@ observer.check('Hii', 10000).then(function() {
   var chapterLabel = document.getElementById('resumeChapterLabel');
   var chapterButtons = document.querySelectorAll('.resume-nav button[data-chapter]');
   var chapters = [
-    { at: 0, name: 'Introduction', key: 'start' },
-    { label: 'ch-projects', name: '2026 Projects' },
-    { label: 'ch-career', name: 'Career History' },
-    { label: 'ch-education', name: 'Education' },
-    { label: 'ch-contact', name: 'Contact' }
+    { at: 0, name: 'Introduction', key: 'start', angle: 0 },
+    { label: 'ch-projects', name: '2026 Projects', angle: 60 },
+    { label: 'ch-career', name: 'Career History', angle: 120 },
+    { label: 'ch-education', name: 'Education', angle: 180 },
+    { label: 'ch-contact', name: 'Contact', angle: 240 }
   ];
   chapters.forEach(function(ch) {
     ch.frac = ch.label ? animation.getLabelTime(ch.label) / animation.duration() : 0;
   });
+  function applyDialAngle(ch) {
+    // Education has no dial item; drive the LED hue from state directly
+    // so it stays correct when scrolling through that chapter.
+    if (dialSelector) dialSelector.style.setProperty('--chapter-angle', (ch.angle || 0) + 'deg');
+  }
   function setChapter(p) {
     var current = chapters[0];
     chapters.forEach(function(ch) { if (p >= ch.frac) current = ch; });
     if (chapterLabel && chapterLabel.textContent !== current.name) chapterLabel.textContent = current.name;
+    applyDialAngle(current);
     chapterButtons.forEach(function(btn) {
       btn.classList.toggle('active', Boolean((current.key && btn.dataset.chapter === current.key) || (current.label && btn.dataset.chapter === current.label)));
     });
@@ -578,14 +584,38 @@ observer.check('Hii', 10000).then(function() {
     var y = scene.scrollOffset() + ((t + 30) / animation.duration()) * maxScroll;
     window.scrollTo({ top: y, behavior: instant ? 'auto' : 'smooth' });
   }
-  var chapterSlides = { start: 1, 'ch-projects': 6, 'ch-career': 20, 'ch-education': 30, 'ch-contact': 33 };
+  var chapterSlides = { start: 1, 'ch-projects': 6, 'ch-career': 20, 'ch-contact': 33 };
+  var dialSelector = document.getElementById('dialSelector');
+  var dialKnob = document.getElementById('dialKnob');
+  var dialMenu = document.getElementById('dialMenu');
+  function setDialOpen(open) {
+    if (!dialSelector || !dialKnob) return;
+    dialSelector.classList.toggle('active', open);
+    dialKnob.setAttribute('aria-expanded', String(open));
+    dialKnob.setAttribute('aria-label', open ? 'Close chapter menu' : 'Open chapter menu');
+    if (dialMenu) {
+      if (open) dialMenu.removeAttribute('inert'); else dialMenu.setAttribute('inert', '');
+    }
+  }
+  if (dialKnob) {
+    setDialOpen(false);
+    dialKnob.addEventListener('click', function() { setDialOpen(!dialSelector.classList.contains('active')); });
+    document.addEventListener('click', function(e) {
+      if (dialSelector.classList.contains('active') && e.target.closest && !e.target.closest('.dial-nav')) setDialOpen(false);
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape' && dialSelector.classList.contains('active')) { setDialOpen(false); dialKnob.focus(); }
+    });
+  }
   chapterButtons.forEach(function(btn) {
     btn.addEventListener('click', function() {
+      setDialOpen(false);
       var key = btn.dataset.chapter;
       if (reducedMotion) {
         chapters.forEach(function(ch) {
           var on = ch.key === key || ch.label === key;
           if (on && chapterLabel) chapterLabel.textContent = ch.name;
+          if (on) applyDialAngle(ch);
           chapterButtons.forEach(function(b) { b.classList.toggle('active', b.dataset.chapter === key); });
         });
       }
@@ -603,15 +633,19 @@ observer.check('Hii', 10000).then(function() {
         autoBtn.setAttribute('aria-pressed', String(autoScrollEnabled));
         autoBtn.setAttribute('aria-label', autoScrollEnabled ? 'Pause auto scroll' : 'Resume auto scroll');
         var lbl = autoBtn.querySelector('.auto-label');
-        if (lbl) lbl.textContent = autoScrollEnabled ? 'Pause auto' : 'Resume auto';
-        var ic = autoBtn.querySelector('.auto-icon');
-        if (ic) ic.textContent = autoScrollEnabled ? '\u23F8' : '\u25B6';
+        if (lbl) lbl.textContent = autoScrollEnabled ? 'Auto on' : 'Auto off';
         autoBtn.classList.toggle('is-off', !autoScrollEnabled);
       };
       syncAutoBtn();
       autoBtn.addEventListener('click', function() {
         autoScrollEnabled = !autoScrollEnabled;
-        lastInteract = performance.now();
+        if (autoScrollEnabled) {
+          // Play: start scrolling now instead of waiting out the idle delay.
+          lastInteract = -AUTO_IDLE_MS;
+          expectedY = window.scrollY;
+        } else {
+          lastInteract = performance.now();
+        }
         try { localStorage.setItem('troysk-autoscroll', autoScrollEnabled ? 'on' : 'off'); } catch (e) {}
         syncAutoBtn();
       });
@@ -625,6 +659,7 @@ observer.check('Hii', 10000).then(function() {
       window.addEventListener(ev, function() { lastInteract = performance.now(); expectedY = window.scrollY; }, { passive: true });
     });
     var lastFrame = performance.now();
+    var dialScrolling = false;
     function autoScroll(now) {
       var dt = (now - lastFrame) / 1000;
       lastFrame = now;
@@ -634,12 +669,18 @@ observer.check('Hii', 10000).then(function() {
         lastInteract = now;
         expectedY = window.scrollY;
       }
-      if (autoScrollEnabled && !document.hidden && now - lastInteract > AUTO_IDLE_MS) {
-        var maxY = document.documentElement.scrollHeight - window.innerHeight;
-        if (window.scrollY < maxY - 4) {
-          window.scrollBy(0, 520 * dt);
-          expectedY = window.scrollY;
-        }
+      var maxY = document.documentElement.scrollHeight - window.innerHeight;
+      var scrolling = autoScrollEnabled && !document.hidden && now - lastInteract > AUTO_IDLE_MS && window.scrollY < maxY - 4;
+      if (scrolling) {
+        window.scrollBy(0, 520 * dt);
+        expectedY = window.scrollY;
+      }
+      // Wire the dial indicator to the real scroll state: green only
+      // while auto scroll is actually moving the page, red whenever
+      // paused (toggled off, user interaction, hidden tab, at end).
+      if (scrolling !== dialScrolling) {
+        dialScrolling = scrolling;
+        if (dialSelector) dialSelector.classList.toggle('is-scrolling', scrolling);
       }
       requestAnimationFrame(autoScroll);
     }
@@ -713,4 +754,5 @@ observer.check('Hii', 10000).then(function() {
   }
 })();
 loadCSS("//fonts.googleapis.com/css?family=Roboto:100");
+loadCSS("//fonts.googleapis.com/css2?family=DotGothic16&display=swap");
 loadCSS("//maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css");

@@ -438,15 +438,19 @@
 </head>
 <body>
   <div class="resume-progress" aria-hidden="true"><div class="resume-progress-bar" id="resumeProgressBar"></div></div>
-  <nav class="resume-nav" aria-label="Resume chapters">
-    <span class="resume-nav-current" id="resumeChapterLabel">Introduction</span>
-    <button type="button" data-chapter="start">Start</button>
-    <button type="button" data-chapter="ch-projects">2026 projects</button>
-    <button type="button" data-chapter="ch-career">Career</button>
-    <button type="button" data-chapter="ch-education">Education</button>
-    <button type="button" data-chapter="ch-contact">Contact</button>
-    <a class="resume-nav-textlink" href="/resume.html">Read as text</a>
-    <button type="button" id="autoScrollToggle" aria-pressed="true" aria-label="Pause auto scroll"><span class="auto-label">Pause auto</span><span class="auto-icon" aria-hidden="true">⏸</span></button>
+  <nav class="resume-nav dial-nav" aria-label="Resume chapters">
+    <div class="selector" id="dialSelector">
+      <ul class="dial-menu" id="dialMenu">
+        <li style="--pos:0deg;--i:0"><span class="dial-spot"><button type="button" class="dial-item" data-chapter="start"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 2 12h3v8h6v-6h2v6h6v-8h3L12 3z"/></svg><span class="dial-label">Start</span></button></span></li>
+        <li style="--pos:60deg;--i:1"><span class="dial-spot"><button type="button" class="dial-item" data-chapter="ch-projects"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2c3.1 2.6 4.6 6.6 4.6 10.2l2.9 4.3-3.4-.9c-.8 1.6-2.1 2.9-4.1 3.6-2-.7-3.3-2-4.1-3.6l-3.4.9 2.9-4.3C7.4 8.6 8.9 4.6 12 2zm0 6.5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6zM9.5 16h5l-2.5 4z"/></svg><span class="dial-label">2026 projects</span></button></span></li>
+        <li class="is-bottom" style="--pos:120deg;--i:2"><span class="dial-spot"><button type="button" class="dial-item" data-chapter="ch-career"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 6h-4V4c0-1.11-.89-2-2-2h-4c-1.11 0-2 .89-2 2v2H4c-1.11 0-2 .89-2 2v11c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-6 0h-4V4h4v2z"/></svg><span class="dial-label">Career</span></button></span></li>
+        <li class="is-bottom" style="--pos:180deg;--i:3"><span class="dial-spot"><button type="button" class="dial-item" id="autoScrollToggle" aria-pressed="true" aria-label="Pause auto scroll"><span class="auto-icon" aria-hidden="true"><svg class="icon-pause" viewBox="0 0 24 24" focusable="false"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg><svg class="icon-play" viewBox="0 0 24 24" focusable="false"><path d="M8 5v14l11-7z"/></svg></span><span class="auto-label dial-label">Auto on</span></button></span></li>
+        <li class="is-bottom" style="--pos:240deg;--i:4"><span class="dial-spot"><button type="button" class="dial-item" data-chapter="ch-contact"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg><span class="dial-label">Contact</span></button></span></li>
+        <li style="--pos:300deg;--i:5"><span class="dial-spot"><a class="dial-item resume-nav-textlink" href="/resume.html" aria-label="Read as text (TLDR)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg><span class="dial-label">TLDR</span></a></span></li>
+      </ul>
+      <button type="button" class="dial-knob" id="dialKnob" aria-expanded="false" aria-controls="dialMenu" aria-label="Open chapter menu"></button>
+      <span class="resume-nav-current" id="resumeChapterLabel">Introduction</span>
+    </div>
   </nav>
   <div class="container-perspective">
     <div class="container-slides">

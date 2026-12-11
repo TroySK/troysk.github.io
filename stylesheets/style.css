@@ -597,52 +597,262 @@ body.fonts-loaded {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
 }
-.resume-nav {
+/* Futuristic dial menu — adapted from LukyVj's CodePen "Futuristic Dial Button" (xxyEYMJ).
+   Closed: a plain disc whose tick points at the current chapter.
+   Open: the disc blooms to 250%, items orbit in with labels, the tick
+   rotates to the current chapter and the accent hue turns with it. */
+
+@property --chapter-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: true;
+}
+
+.dial-nav {
+  --dial-size: 96px;
+  --dial-orbit: 104px;
+  --dial-orbit-closed: 26px;
+  --dial-glide: 84px;
+  --chapter-angle: 0deg;
+  --inner-bg: hsl(0deg 0% 90.98%);
+  --outer-bg: hsl(223.81 0% 93%);
+  --border-bg: hsl(0deg 0% 85%);
+  --grey: hsl(0 0% 87%);
+  --cubic: cubic-bezier(0.44, -0.9, 0.31, 1.55);
+  --disc-shadow: rgba(0,0,0,0.125) 0 0 2px -0.5px, rgba(0,0,0,0.125) 0 1px 5px -1px,
+    rgba(0,0,0,0.125) 0 4px 12px -1.5px, rgba(0,0,0,0.125) 0 9px 28px -2px,
+    rgba(0,0,0,0.125) 0 24px 72px -2.5px;
   position: fixed;
-  top: 0.5rem;
-  left: 0.5rem;
+  bottom: 0.9rem;
+  left: 0.75rem;
+  width: var(--dial-size);
+  height: var(--dial-size);
   z-index: 99;
-  display: -webkit-box;
-  display: -webkit-flex;
-  display: -ms-flexbox;
-  display: flex;
-  gap: 0.35rem;
-  -webkit-box-align: center;
-  -webkit-align-items: center;
-  -ms-flex-align: center;
-  align-items: center;
-  background: rgba(255, 255, 255, 0.85);
-  border-radius: 2rem;
-  padding: 0.28rem 0.5rem;
-  box-shadow: 0 0.4rem 1.2rem rgba(11, 36, 63, 0.22);
   font-family: 'komika_displayregular', sans-serif;
 }
-.resume-nav-current {
-  font-size: 0.85rem;
-  color: #12365E;
-  padding: 0 0.3rem;
-  min-width: 7rem;
-  text-align: center;
+
+/* Current chapter: dotted LED text (DotGothic16) printed directly on
+   the knob cap — no panel — in static charcoal grey. Its colour never
+   changes with chapter or scroll state. Visible open or closed. */
+.dial-nav .resume-nav-current {
+  position: absolute;
+  left: 50%;
+  top: 61%;
+  transform: translate(-50%, -50%);
+  z-index: 6;
+  pointer-events: none;
+  white-space: nowrap;
+  font-family: 'DotGothic16', monospace;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: #3f444b;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.65);
 }
-.resume-nav button, .resume-nav-textlink {
-  font-family: inherit;
-  font-size: 0.8rem;
-  color: #42607f;
-  background: transparent;
+
+.dial-nav .selector {
+  --dial-hue: calc(var(--chapter-angle) - 90deg);
+  --accent-on: hsl(var(--dial-hue) 100% 72%);
+  --accent-on-darker: hsl(var(--dial-hue) 98% 61%);
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: hsl(0 0% 95.69%);
+  box-shadow: inset rgba(0,0,0,0.13) 0 0 2px -1px,
+    inset rgba(0,0,0,0.13) 0 2px 8px -2px,
+    inset rgba(0,0,0,0.13) 0 8px 34px -2px;
+  transition: transform 0.45s var(--cubic), --chapter-angle 0.45s var(--cubic);
+  z-index: 0;
+}
+.dial-nav .selector.active {
+  transform: translate(var(--dial-glide), calc(-1 * var(--dial-glide)));
+}
+/* Tick points at the current chapter; hue follows the angle, as in the pen. */
+.dial-nav .selector:has([data-chapter="start"].active) { --chapter-angle: 0deg; }
+.dial-nav .selector:has([data-chapter="ch-projects"].active) { --chapter-angle: 60deg; }
+.dial-nav .selector:has([data-chapter="ch-career"].active) { --chapter-angle: 120deg; }
+.dial-nav .selector:has([data-chapter="ch-contact"].active) { --chapter-angle: 240deg; }
+
+/* Centre cap */
+.dial-nav .selector::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  z-index: 4;
+  background-image: linear-gradient(to bottom, hsl(307deg 4% 94%), var(--grey));
+  box-shadow: 0 0 calc(var(--dial-size) / 30) rgb(0 0 0 / 0.3);
+  pointer-events: none;
+}
+
+/* Knob: click target + tick indicator */
+.dial-nav .dial-knob {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
   border: 0;
-  border-radius: 1.4rem;
-  padding: 0.22rem 0.55rem;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  /* Paused: tick down at 6 o'clock, pointing at Auto. While auto
+     scroll is actually moving the page (.is-scrolling): tick up. */
+  transform: rotate(180deg);
+  transition: transform 0.45s var(--cubic);
+}
+.dial-nav .selector.is-scrolling .dial-knob {
+  transform: rotate(0deg);
+}
+.dial-nav .dial-knob::after {
+  content: "";
+  position: absolute;
+  top: 15px;
+  left: 50%;
+  width: 4px;
+  height: 13px;
+  margin-left: -2px;
+  border-radius: 99px;
+  /* Colour/position track the real scroll state (see .is-scrolling
+     on the selector): scrolling = up + green, paused = down + red. */
+  background: linear-gradient(to bottom, hsl(0 90% 55%), hsl(0 85% 44%));
+  box-shadow: 0 0 1px rgb(0 0 0 / 40%), 0 0 2px 1px rgb(0 0 0 / 20%),
+    inset 0 1px 2px hsl(0 100% 72%), inset 0 -1px 2px hsl(0 98% 61%),
+    0 0 4px hsl(0 100% 60%), 0 0 14px hsl(0 100% 55% / 0.45);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+.dial-nav .selector.is-scrolling .dial-knob::after {
+  background: linear-gradient(to bottom, hsl(135 85% 48%), hsl(135 80% 36%));
+  box-shadow: 0 0 1px rgb(0 0 0 / 40%), 0 0 2px 1px rgb(0 0 0 / 20%),
+    inset 0 1px 2px hsl(135 100% 68%), inset 0 -1px 2px hsl(135 95% 50%),
+    0 0 4px hsl(135 100% 55%), 0 0 16px hsl(135 100% 50% / 0.5);
+}
+.dial-nav .dial-knob:focus-visible { outline: 2px solid #12365E; outline-offset: 3px; }
+
+/* Menu disc + glowing ring */
+.dial-nav .dial-menu {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dial-nav .dial-menu::before,
+.dial-nav .dial-menu::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+.dial-nav .dial-menu::before { /* blooming inner disc */
+  width: 90%;
+  height: 90%;
+  z-index: 0;
+  background: var(--inner-bg);
+  box-shadow: var(--disc-shadow);
+  transition: width 0.35s ease, height 0.35s ease, box-shadow 0.35s ease;
+}
+.dial-nav .dial-menu::after { /* ring around the cap */
+  width: calc(100% + var(--dial-size) / 9);
+  height: calc(100% + var(--dial-size) / 9);
+  z-index: 1;
+  background: var(--border-bg);
+  box-shadow: 0 0 0 0 var(--outer-bg), var(--disc-shadow);
+  transition: width 0.35s var(--cubic) 0.05s, height 0.35s var(--cubic) 0.05s, box-shadow 0.35s ease;
+}
+.dial-nav .selector.active .dial-menu::before {
+  width: 250%;
+  height: 250%;
+  box-shadow: inset 0 0 10px rgb(0 0 0 / 0.2),
+    inset rgba(0,0,0,0.18) 0 0 1px -1px,
+    inset rgba(0,0,0,0.16) 0 2px 5px -2px,
+    inset rgba(0,0,0,0.063) 0 8px 24px -4px;
+}
+.dial-nav .selector.active .dial-menu::after {
+  width: calc(100% + var(--dial-size) / 9 + 26px);
+  height: calc(100% + var(--dial-size) / 9 + 26px);
+  box-shadow: 0 0 2px var(--accent-on-darker), 0 0 6px hsl(var(--dial-hue) 100% 72% / 0.6),
+    0 0 0 calc(var(--dial-size) / 13) var(--outer-bg), var(--disc-shadow);
+}
+
+/* Items */
+.dial-nav .dial-menu li {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  transform: rotate(var(--pos));
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease calc(var(--i) * 45ms),
+    visibility 0s linear calc(0.3s + var(--i) * 45ms);
+}
+.dial-nav .selector.active .dial-menu li {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.3s ease calc(var(--i) * 45ms + 0.15s), visibility 0s;
+}
+.dial-nav .dial-spot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max-content;
+  transform: translate(-50%, -50%) translateY(calc(-1 * var(--dial-orbit-closed))) rotate(calc(-1 * var(--pos)));
+  transition: transform 0.55s var(--cubic) calc(var(--i) * 45ms);
+}
+.dial-nav .selector.active .dial-spot {
+  transform: translate(-50%, -50%) translateY(calc(-1 * var(--dial-orbit))) rotate(calc(-1 * var(--pos)));
+}
+.dial-nav .dial-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 5px 7px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #3c4656;
+  font: 600 10.5px/1.15 Roboto, Arial, sans-serif;
+  text-align: center;
+  text-decoration: none;
   cursor: pointer;
 }
-.resume-nav button:hover { background: #EEF2F7; color: #12365E; }
-.resume-nav button.is-off { opacity: 0.55; }
-.resume-nav .auto-icon { display: none; }
-.resume-nav button.active { background: #12365E; color: #fff; }
+.dial-nav .is-bottom .dial-item { flex-direction: column-reverse; }
+.dial-nav .dial-label { display: block; max-width: 60px; }
+.dial-nav .dial-item svg { width: 21px; height: 21px; fill: currentColor; opacity: 0.55; }
+.dial-nav .dial-item:hover { color: #111; }
+.dial-nav .dial-item:hover svg { opacity: 0.9; }
+.dial-nav .dial-item:focus-visible { color: #111; text-decoration: underline; }
+.dial-nav .dial-item:focus-visible svg { opacity: 1; }
+/* current chapter: full-strength icon in a hue aura (the pen's selected state) */
+.dial-nav .dial-item.active { color: #111; font-weight: 700; }
+.dial-nav .dial-item.active svg { opacity: 1; filter: drop-shadow(0 0 5px var(--accent-on)); }
+.dial-nav .dial-item.active::before {
+  content: "";
+  position: absolute;
+  inset: -8px -6px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-on) 0%, transparent 68%);
+  opacity: 0.5;
+  filter: blur(4px) saturate(2);
+  z-index: -1;
+}
+/* auto-scroll toggle state */
+.dial-nav #autoScrollToggle .icon-play { display: none; }
+.dial-nav #autoScrollToggle.is-off { opacity: 0.6; }
+.dial-nav #autoScrollToggle.is-off .icon-pause { display: none; }
+.dial-nav #autoScrollToggle.is-off .icon-play { display: block; }
+.dial-nav .auto-icon svg { width: 21px; height: 21px; fill: currentColor; }
+
 @media (max-width: 600px) {
-  .resume-nav-current { display: none; }
-  .resume-nav button { font-size: 0.72rem; padding: 0.22rem 0.4rem; }
-  .resume-nav .auto-label { display: none; }
-  .resume-nav .auto-icon { display: inline; }
+  .dial-nav { --dial-size: 84px; --dial-orbit: 91px; --dial-glide: 74px; bottom: 0.75rem; font-size: 0.8rem; }
+  .dial-nav .resume-nav-current { font-size: 11px; }
+  .dial-nav .dial-item { font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dial-nav, .dial-nav *, .dial-nav *::before, .dial-nav *::after { transition: none !important; }
 }
 @media (min-width: 960px) {
   .slide-26 {
