@@ -15,16 +15,24 @@ require "rack"
 app, = Rack::Builder.parse_file("config.ru")
 request = Rack::MockRequest.new(app)
 
-paths = ["/", "/index", "/index.html", "/privacy", "/terms", "/stylesheets/style.css"]
+paths = ["/", "/privacy", "/terms", "/stylesheets/style.css"]
 failures = paths.reject do |path|
   status = request.get(path).status
   puts "#{path} -> #{status}"
   status == 200
 end
 
-if failures.any?
-  warn "Smoke test FAILED: #{failures.join(', ')} did not return 200"
+# Only "/" serves the homepage; /index and /index.html must redirect.
+redirects = ["/index", "/index.html"]
+redirect_failures = redirects.reject do |path|
+  res = request.get(path)
+  puts "#{path} -> #{res.status} #{res.headers['location']}"
+  res.status == 301 && res.headers['location'] == "/"
+end
+
+if failures.any? || redirect_failures.any?
+  warn "Smoke test FAILED: #{(failures + redirect_failures).join(', ')} did not respond as expected"
   exit 1
 end
 
-puts "Smoke test passed (#{paths.size} paths)"
+puts "Smoke test passed (#{paths.size + redirects.size} paths)"

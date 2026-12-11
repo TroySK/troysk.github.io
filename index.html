@@ -4,6 +4,14 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    // Canonical URL is / only: bounce /index and /index.html to /,
+    // preserving query + hash routing. (GitHub Pages has no server
+    // redirects; locally config.ru answers with a real 301.)
+    if (/^https?:$/.test(location.protocol) && (location.pathname === '/index' || location.pathname === '/index.html')) {
+      location.replace('/' + location.search + location.hash);
+    }
+  </script>
   <meta name="description" content="Interactive résumé of Shirsendu &quot;Troy&quot; Karmakar — LinkedIn &amp; SlideShare engineer who launched 12 products in 2026 with AI. Ruby on Rails, React &amp; AI-assisted development.">
   <meta name="author" content="Troy SK">
   <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">

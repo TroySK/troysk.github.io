@@ -7,17 +7,32 @@ use Rack::StaticCache,
 
 PAGES = {
   '/'            => 'index.html',
-  '/index'       => 'index.html',
-  '/index.html'  => 'index.html',
   '/privacy'     => 'privacy.html',
   '/privacy.html' => 'privacy.html',
   '/terms'       => 'terms.html',
   '/terms.html'  => 'terms.html'
 }.freeze
 
+# Only '/' serves the homepage; /index and /index.html redirect there.
+REDIRECTS = %w[/index /index.html].freeze
+
 run lambda { |env|
   path = env['PATH_INFO']
   path = path.chomp('/') if path.length > 1
+
+  if REDIRECTS.include?(path)
+    query = env['QUERY_STRING']
+    location = query.nil? || query.empty? ? '/' : "/?#{query}"
+    return [
+      301,
+      {
+        'location' => location,
+        'cache-control' => 'public, max-age=86400'
+      },
+      []
+    ]
+  end
+
   file = PAGES[path]
 
   if file.nil?
