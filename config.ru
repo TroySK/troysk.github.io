@@ -24,8 +24,8 @@ run lambda { |env|
     return [
       404,
       {
-        'Content-Type'  => 'text/plain',
-        'Cache-Control' => 'public, max-age=300'
+        'content-type'  => 'text/plain',
+        'cache-control' => 'public, max-age=300'
       },
       ['Not Found']
     ]
@@ -34,8 +34,8 @@ run lambda { |env|
   [
     200,
     {
-      'Content-Type'  => 'text/html',
-      'Cache-Control' => 'public, max-age=86400'
+      'content-type'  => 'text/html',
+      'cache-control' => 'public, max-age=86400'
     },
     File.open(file, File::RDONLY)
   ]
