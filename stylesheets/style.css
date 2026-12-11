@@ -568,43 +568,24 @@ body.fonts-loaded {
   overflow: hidden;
   margin-bottom: 2rem;
 }
-.reduced-motion .resume-progress { display: none; }
+.reduced-motion .dial-nav .dial-progress { display: none; }
 .reduced-motion .card { opacity: 1 !important; transform: none !important; }
 .reduced-motion .callout { opacity: 1 !important; }
-/* --- progress bar + chapter navigation --- */
-.resume-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 0.35rem;
-  background: rgba(255, 255, 255, 0.45);
-  z-index: 99;
-}
-.resume-progress-bar {
-  height: 100%;
-  background: #12365E;
-  transform-origin: 0 50%;
-  transform: scaleX(0);
-}
-@supports (animation-timeline: scroll()) {
-  .resume-progress-bar {
-    animation: resume-progress linear both;
-    animation-timeline: scroll(root);
-  }
-}
-@keyframes resume-progress {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
+/* --- chapter navigation --- */
 /* Futuristic dial menu — adapted from LukyVj's CodePen "Futuristic Dial Button" (xxyEYMJ).
-   Closed: a plain disc whose tick points at the current chapter.
-   Open: the disc blooms to 250%, items orbit in with labels, the tick
-   rotates to the current chapter and the accent hue turns with it. */
+   Closed: a plain disc; the tick flips up/green while auto scroll is
+   actually scrolling and down/red when paused. Open: the disc blooms
+   to 250%, items orbit in with labels, and a circular progress ring
+   on the widget's outer border tracks reading progress. */
 
 @property --chapter-angle {
   syntax: "<angle>";
   initial-value: 0deg;
+  inherits: true;
+}
+@property --scroll-progress {
+  syntax: "<number>";
+  initial-value: 0;
   inherits: true;
 }
 
@@ -673,6 +654,30 @@ body.fonts-loaded {
 .dial-nav .selector:has([data-chapter="ch-projects"].active) { --chapter-angle: 60deg; }
 .dial-nav .selector:has([data-chapter="ch-career"].active) { --chapter-angle: 120deg; }
 .dial-nav .selector:has([data-chapter="ch-contact"].active) { --chapter-angle: 240deg; }
+
+/* Scroll progress ring on the widget's outer border (replaces the
+   old top progress bar): filled clockwise from the top in the
+   current chapter hue, driven by --scroll-progress (0-100). */
+.dial-nav .dial-progress {
+  position: absolute;
+  inset: -9px;
+  border-radius: 50%;
+  z-index: 2;
+  pointer-events: none;
+  background: conic-gradient(var(--accent-on) calc(var(--scroll-progress) * 1%), rgb(18 54 94 / 0.22) 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 4px), #000 calc(100% - 3px));
+}
+@supports (animation-timeline: scroll()) {
+  .dial-nav .dial-progress {
+    animation: dial-progress linear both;
+    animation-timeline: scroll(root);
+  }
+}
+@keyframes dial-progress {
+  from { --scroll-progress: 0; }
+  to { --scroll-progress: 100; }
+}
 
 /* Centre cap */
 .dial-nav .selector::after {
@@ -849,6 +854,7 @@ body.fonts-loaded {
 @media (max-width: 600px) {
   .dial-nav { --dial-size: 84px; --dial-orbit: 91px; --dial-glide: 74px; bottom: 0.75rem; font-size: 0.8rem; }
   .dial-nav .resume-nav-current { font-size: 11px; }
+  .dial-nav .dial-progress { inset: -8px; }
   .dial-nav .dial-item { font-size: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {

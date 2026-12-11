@@ -496,8 +496,10 @@ observer.check('Hii', 10000).then(function() {
     document.querySelectorAll('.slide').forEach(function(sl) { slideObserver.observe(sl); });
   }
 
-  var progressBar = document.getElementById('resumeProgressBar');
   var cssProgressBar = !!(window.CSS && CSS.supports('animation-timeline: scroll()'));
+  function setScrollProgress(p) {
+    if (dialSelector) dialSelector.style.setProperty('--scroll-progress', String(Math.round(p * 10000) / 100));
+  }
   var chapterLabel = document.getElementById('resumeChapterLabel');
   var chapterButtons = document.querySelectorAll('.resume-nav button[data-chapter]');
   var chapters = [
@@ -564,7 +566,7 @@ observer.check('Hii', 10000).then(function() {
   }
   if (scene) {
     scene.on('progress', function(e) {
-      if (!cssProgressBar && progressBar) progressBar.style.transform = 'scaleX(' + e.progress + ')';
+      if (!cssProgressBar) setScrollProgress(e.progress);
       setChapter(e.progress);
       syncFromProgress(e.progress);
     });
