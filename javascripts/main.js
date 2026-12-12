@@ -644,7 +644,8 @@ observer.check('Hii', 10000).then(function() {
         if (autoScrollEnabled) {
           // Play: start scrolling now instead of waiting out the idle delay.
           lastInteract = -AUTO_IDLE_MS;
-          expectedY = window.scrollY;
+          targetY = window.scrollY;
+          settleFrames = 0;
         } else {
           lastInteract = performance.now();
         }
@@ -655,27 +656,59 @@ observer.check('Hii', 10000).then(function() {
   }
   if (!reducedMotion) {
     var AUTO_IDLE_MS = 5000;
+    var AUTO_SPEED = 520; // px per second
     var lastInteract = performance.now();
-    var expectedY = window.scrollY;
+    // Our own fractional scroll position. iOS Safari applies programmatic
+    // scrolls asynchronously, so window.scrollY can still return the old
+    // position in the frame right after a scrollBy — and it truncates
+    // fractional deltas. Read-back state therefore can't be trusted
+    // frame-to-frame: accumulate the target here (fractions included) and
+    // only adopt the real position once it has had a couple of frames
+    // (settleFrames) to catch up with the scroll we issued.
+    var targetY = window.scrollY;
+    var settleFrames = 0;
     ['wheel', 'touchstart', 'touchmove', 'touchend', 'keydown', 'pointerdown', 'pointerup', 'pointermove', 'mousedown'].forEach(function(ev) {
-      window.addEventListener(ev, function() { lastInteract = performance.now(); expectedY = window.scrollY; }, { passive: true });
+      window.addEventListener(ev, function() { lastInteract = performance.now(); targetY = window.scrollY; settleFrames = 0; }, { passive: true });
     });
+    // iOS Safari shows/hides its toolbar — changing the viewport height —
+    // in response to scrolling itself. Resync on resize so that doesn't
+    // look like a user scroll or strand targetY past the bottom.
+    window.addEventListener('resize', function() { targetY = window.scrollY; settleFrames = 0; });
     var lastFrame = performance.now();
     var dialScrolling = false;
     function autoScroll(now) {
-      var dt = (now - lastFrame) / 1000;
+      // Clamp dt: rAF is suspended while the tab is hidden and drops
+      // frames under load (Low Power Mode on iOS especially); an
+      // unclamped dt would teleport the page when frames resume.
+      var dt = Math.min(Math.max((now - lastFrame) / 1000, 0), 0.05);
       lastFrame = now;
+      var actualY = window.scrollY;
+      var maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      if (settleFrames > 0) settleFrames--;
       // Any scroll position we didn't cause (scrollbar drag, jump keys,
-      // chapter nav, touch momentum) counts as user interaction.
-      if (Math.abs(window.scrollY - expectedY) > 4) {
-        lastInteract = now;
-        expectedY = window.scrollY;
+      // chapter nav, touch momentum) counts as user interaction. The
+      // input listeners above catch touch/wheel directly; this catches
+      // motion between events, but only once iOS has had settleFrames
+      // frames to apply our last scroll and only past the largest drift
+      // one in-flight scroll can explain.
+      if (Math.abs(actualY - targetY) > 48) {
+        if (settleFrames === 0) {
+          lastInteract = now;
+          targetY = actualY;
+        }
+      } else if (settleFrames === 0) {
+        // Our scroll landed: adopt the real position so rounding or
+        // bottom-clamping differences don't accumulate.
+        targetY = actualY;
       }
-      var maxY = document.documentElement.scrollHeight - window.innerHeight;
-      var scrolling = autoScrollEnabled && !document.hidden && now - lastInteract > AUTO_IDLE_MS && window.scrollY < maxY - 4;
+      var scrolling = autoScrollEnabled && !document.hidden && now - lastInteract > AUTO_IDLE_MS && actualY < maxY - 4;
       if (scrolling) {
-        window.scrollBy(0, 520 * dt);
-        expectedY = window.scrollY;
+        targetY = Math.min(targetY + AUTO_SPEED * dt, maxY);
+        var destY = Math.round(targetY);
+        if (destY !== Math.round(actualY)) {
+          window.scrollTo(0, destY);
+          settleFrames = 2;
+        }
       }
       // Wire the dial indicator to the real scroll state: green only
       // while auto scroll is actually moving the page, red whenever
