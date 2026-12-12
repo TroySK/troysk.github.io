@@ -1,13 +1,155 @@
 <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" stroke-linecap="round" stroke-linejoin="round">
-  <defs><linearGradient id="studio" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A1A4E"/><stop offset="0.6" stop-color="#4A2B7A"/><stop offset="1" stop-color="#6E56B8"/></linearGradient>
-  <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#F2A7C3" stop-opacity="0.45"/><stop offset="1" stop-color="#F2A7C3" stop-opacity="0"/></radialGradient></defs>
+  <defs>
+    <linearGradient id="studio" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1E0F45"/><stop offset="0.45" stop-color="#3B1E6E"/><stop offset="0.78" stop-color="#5B3FA8"/><stop offset="1" stop-color="#6E56B8"/>
+    </linearGradient>
+    <radialGradient id="glowPink"><stop offset="0" stop-color="#F2A7C3" stop-opacity="0.38"/><stop offset="1" stop-color="#F2A7C3" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glowTeal"><stop offset="0" stop-color="#7FD1C8" stop-opacity="0.3"/><stop offset="1" stop-color="#7FD1C8" stop-opacity="0"/></radialGradient>
+    <linearGradient id="clipV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8B7BC7"/><stop offset="1" stop-color="#6E56B8"/></linearGradient>
+    <rect id="wbar" x="-9" y="-50" width="18" height="100" rx="9"/>
+    <rect id="hole" x="-17" y="-12" width="34" height="24" rx="6"/>
+    <path id="play" d="M-9 -13 15 0-9 13Z"/>
+    <path id="spark" d="M0 -13C1.6 -3.2 3.2 -1.6 13 0C3.2 1.6 1.6 3.2 0 13C-1.6 3.2 -3.2 1.6 -13 0C-3.2 -1.6 -1.6 -3.2 0 -13Z"/>
+    <g id="note">
+      <path d="M8 16V-14l16-4v30" fill="none" stroke-width="4.5"/>
+      <ellipse cx="2" cy="17" rx="8.5" ry="6.5" transform="rotate(-18 2 17)"/>
+      <ellipse cx="24" cy="13" rx="8.5" ry="6.5" transform="rotate(-18 24 13)"/>
+    </g>
+  </defs>
+
   <rect width="1200" height="800" fill="url(#studio)"/>
-  <rect y="0" width="1200" height="88" fill="#170B33"/>
-  <rect x="30" y="22" width="34" height="44" rx="9" fill="#FFFFFF" opacity="0.8"/><rect x="116" y="22" width="34" height="44" rx="9" fill="#FFFFFF" opacity="0.8"/><rect x="202" y="22" width="34" height="44" rx="9" fill="#FFFFFF" opacity="0.8"/><rect x="288" y="22" width="34" height="44" rx="9" fill="#FFFFFF" opacity="0.8"/><rect x="374" y="22" width="34" height="44" rx="9" fill="#FFFFFF" opacity="0.8"/><rect x="460" y="22" width="34" height="44" rx="9" fill="#FFFFFF" opacity="0.8"/><rect x="546" y="22" width="34" height="44" rx="9" fill="#FFFFFF" opacity="0.8"/><rect x="632" y="22" width="34" height="44" rx="9" fill="#FFFFFF" opacity="0.8"/><rect x="718" y="22" width="34" height="44" rx="9" fill="#FFFFFF" opacity="0.8"/><rect x="804" y="22" width="34" height="44" rx="9" fill="#FFFFFF" opacity="0.8"/><rect x="890" y="22" width="34" height="44" rx="9" fill="#FFFFFF" opacity="0.8"/><rect x="976" y="22" width="34" height="44" rx="9" fill="#FFFFFF" opacity="0.8"/><rect x="1062" y="22" width="34" height="44" rx="9" fill="#FFFFFF" opacity="0.8"/><rect x="1148" y="22" width="34" height="44" rx="9" fill="#FFFFFF" opacity="0.8"/>
-  <ellipse cx="600" cy="330" rx="420" ry="220" fill="url(#glow)"/>
-  <rect x="60" y="610" width="26" height="90" rx="13" fill="#FFC857" opacity="0.8"/><rect x="104" y="540" width="26" height="160" rx="13" fill="#F2784B" opacity="0.8"/><rect x="148" y="460" width="26" height="240" rx="13" fill="#FFC857" opacity="0.8"/><rect x="192" y="560" width="26" height="140" rx="13" fill="#7FD1C8" opacity="0.8"/><rect x="236" y="400" width="26" height="300" rx="13" fill="#F2A7C3" opacity="0.8"/><rect x="280" y="520" width="26" height="180" rx="13" fill="#FFC857" opacity="0.8"/><rect x="324" y="440" width="26" height="260" rx="13" fill="#F2784B" opacity="0.8"/><rect x="368" y="580" width="26" height="120" rx="13" fill="#7FD1C8" opacity="0.8"/><rect x="412" y="490" width="26" height="210" rx="13" fill="#FFC857" opacity="0.8"/><rect x="456" y="610" width="26" height="90" rx="13" fill="#F2784B" opacity="0.8"/><rect x="500" y="530" width="26" height="170" rx="13" fill="#7FD1C8" opacity="0.8"/><rect x="544" y="570" width="26" height="130" rx="13" fill="#F2A7C3" opacity="0.8"/>
-  <path d="M0 700h1200" stroke="#FFFFFF" stroke-width="5" opacity="0.25"/>
-  <g fill="#170B33"><rect x="40" y="716" width="52" height="30" rx="8"/><rect x="180" y="716" width="52" height="30" rx="8"/><rect x="320" y="716" width="52" height="30" rx="8"/><rect x="460" y="716" width="52" height="30" rx="8"/><rect x="600" y="716" width="52" height="30" rx="8"/><rect x="740" y="716" width="52" height="30" rx="8"/><rect x="880" y="716" width="52" height="30" rx="8"/><rect x="1020" y="716" width="52" height="30" rx="8"/></g>
-  <circle cx="1030" cy="210" r="54" fill="none" stroke="#FFC857" stroke-width="9"/>
-  <path d="M1012 188l44 26-44 26z" fill="#FFC857"/>
+  <!-- stage light beams -->
+  <polygon points="110,0 290,0 630,800 410,800" fill="#FFFFFF" opacity="0.045"/>
+  <polygon points="750,0 880,0 1150,800 990,800" fill="#FFFFFF" opacity="0.035"/>
+  <!-- glows in the gap between the tablet (left) and callouts (right) -->
+  <ellipse cx="745" cy="350" rx="380" ry="260" fill="url(#glowPink)"/>
+  <ellipse cx="250" cy="630" rx="320" ry="190" fill="url(#glowTeal)"/>
+  <ellipse cx="1030" cy="600" rx="260" ry="200" fill="url(#glowPink)" opacity="0.6"/>
+  <!-- bokeh -->
+  <g fill="#FFFFFF" fill-opacity="0.05" stroke="#FFFFFF" stroke-opacity="0.16">
+    <circle cx="616" cy="150" r="15"/><circle cx="892" cy="118" r="10"/><circle cx="924" cy="300" r="18"/>
+    <circle cx="588" cy="520" r="12"/><circle cx="936" cy="560" r="14"/><circle cx="700" cy="96" r="8"/>
+  </g>
+
+  <!-- film perforations, top and bottom -->
+  <rect y="0" width="1200" height="46" fill="#14092E" opacity="0.55"/>
+  <rect y="754" width="1200" height="46" fill="#14092E" opacity="0.45"/>
+  <g fill="#FFFFFF" opacity="0.5" transform="translate(0 23)">
+    <use href="#hole" x="36"/><use href="#hole" x="108"/><use href="#hole" x="180"/><use href="#hole" x="252"/><use href="#hole" x="324"/><use href="#hole" x="396"/><use href="#hole" x="468"/><use href="#hole" x="540"/><use href="#hole" x="612"/><use href="#hole" x="684"/><use href="#hole" x="756"/><use href="#hole" x="828"/><use href="#hole" x="900"/><use href="#hole" x="972"/><use href="#hole" x="1044"/><use href="#hole" x="1116"/>
+  </g>
+  <g fill="#FFFFFF" opacity="0.38" transform="translate(0 23)">
+    <use href="#hole" x="36" y="754"/><use href="#hole" x="108" y="754"/><use href="#hole" x="180" y="754"/><use href="#hole" x="252" y="754"/><use href="#hole" x="324" y="754"/><use href="#hole" x="396" y="754"/><use href="#hole" x="468" y="754"/><use href="#hole" x="540" y="754"/><use href="#hole" x="612" y="754"/><use href="#hole" x="684" y="754"/><use href="#hole" x="756" y="754"/><use href="#hole" x="828" y="754"/><use href="#hole" x="900" y="754"/><use href="#hole" x="972" y="754"/><use href="#hole" x="1044" y="754"/><use href="#hole" x="1116" y="754"/>
+  </g>
+
+  <!-- editor panel in the centre gap: format chips, timeline tracks, playhead -->
+  <g>
+    <rect x="552" y="196" width="380" height="268" rx="24" fill="#FFFFFF" fill-opacity="0.07" stroke="#FFFFFF" stroke-opacity="0.2" stroke-width="2"/>
+    <!-- MP4 chip -->
+    <rect x="576" y="218" width="104" height="40" rx="12" fill="#12365E" stroke="#7FD1C8" stroke-opacity="0.55"/>
+    <use href="#play" transform="translate(598 238) scale(0.62)" fill="#FFFFFF"/>
+    <text x="652" y="245" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" letter-spacing="1" fill="#FFFFFF">MP4</text>
+    <!-- convert arrows -->
+    <path d="M725 223a17 17 0 0 1 25-8" fill="none" stroke="#F2784B" stroke-width="5"/>
+    <polygon points="751,205 759,219 743,221" fill="#F2784B"/>
+    <path d="M759 241a17 17 0 0 1-25 8" fill="none" stroke="#F2784B" stroke-width="5"/>
+    <polygon points="733,259 725,245 741,243" fill="#F2784B"/>
+    <!-- MP3 chip -->
+    <rect x="804" y="218" width="104" height="40" rx="12" fill="#F2784B"/>
+    <use href="#note" transform="translate(820 232) scale(0.62)" fill="#FFFFFF" stroke="#FFFFFF"/>
+    <text x="880" y="245" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="700" letter-spacing="1" fill="#FFFFFF">MP3</text>
+    <!-- video track -->
+    <rect x="576" y="276" width="332" height="52" rx="10" fill="#170B33" opacity="0.55"/>
+    <rect x="584" y="284" width="92" height="36" rx="8" fill="url(#clipV)"/>
+    <rect x="684" y="284" width="128" height="36" rx="8" fill="#8B7BC7" opacity="0.85"/>
+    <rect x="820" y="284" width="80" height="36" rx="8" fill="#6E56B8"/>
+    <use href="#play" transform="translate(604 302) scale(0.5)" fill="#FFFFFF" opacity="0.9"/>
+    <use href="#play" transform="translate(704 302) scale(0.5)" fill="#FFFFFF" opacity="0.9"/>
+    <use href="#play" transform="translate(840 302) scale(0.5)" fill="#FFFFFF" opacity="0.9"/>
+    <!-- audio track -->
+    <rect x="576" y="340" width="332" height="44" rx="10" fill="#170B33" opacity="0.55"/>
+    <g>
+      <use href="#wbar" transform="translate(592 362) scale(0.45 0.16)" fill="#7FD1C8"/>
+      <use href="#wbar" transform="translate(607 362) scale(0.45 0.26)" fill="#FFC857"/>
+      <use href="#wbar" transform="translate(622 362) scale(0.45 0.12)" fill="#F2A7C3"/>
+      <use href="#wbar" transform="translate(637 362) scale(0.45 0.34)" fill="#7FD1C8"/>
+      <use href="#wbar" transform="translate(652 362) scale(0.45 0.22)" fill="#FFC857"/>
+      <use href="#wbar" transform="translate(667 362) scale(0.45 0.38)" fill="#F2784B"/>
+      <use href="#wbar" transform="translate(682 362) scale(0.45 0.18)" fill="#7FD1C8"/>
+      <use href="#wbar" transform="translate(697 362) scale(0.45 0.3)" fill="#F2A7C3"/>
+      <use href="#wbar" transform="translate(712 362) scale(0.45 0.4)" fill="#FFC857"/>
+      <use href="#wbar" transform="translate(727 362) scale(0.45 0.24)" fill="#7FD1C8"/>
+      <use href="#wbar" transform="translate(742 362) scale(0.45 0.14)" fill="#F2784B"/>
+      <use href="#wbar" transform="translate(757 362) scale(0.45 0.32)" fill="#F2A7C3"/>
+      <use href="#wbar" transform="translate(772 362) scale(0.45 0.38)" fill="#7FD1C8"/>
+      <use href="#wbar" transform="translate(787 362) scale(0.45 0.2)" fill="#FFC857"/>
+      <use href="#wbar" transform="translate(802 362) scale(0.45 0.28)" fill="#F2784B"/>
+      <use href="#wbar" transform="translate(817 362) scale(0.45 0.36)" fill="#7FD1C8"/>
+      <use href="#wbar" transform="translate(832 362) scale(0.45 0.16)" fill="#F2A7C3"/>
+      <use href="#wbar" transform="translate(847 362) scale(0.45 0.26)" fill="#FFC857"/>
+      <use href="#wbar" transform="translate(862 362) scale(0.45 0.3)" fill="#7FD1C8"/>
+      <use href="#wbar" transform="translate(877 362) scale(0.45 0.18)" fill="#F2784B"/>
+      <use href="#wbar" transform="translate(892 362) scale(0.45 0.24)" fill="#F2A7C3"/>
+    </g>
+    <!-- trim track -->
+    <rect x="576" y="396" width="332" height="36" rx="10" fill="#170B33" opacity="0.55"/>
+    <rect x="584" y="403" width="70" height="22" rx="7" fill="#F2A7C3" opacity="0.85"/>
+    <rect x="662" y="403" width="150" height="22" rx="7" fill="#FFC857" opacity="0.85"/>
+    <rect x="820" y="403" width="80" height="22" rx="7" fill="#F2784B" opacity="0.85"/>
+    <!-- playhead -->
+    <polygon points="724,262 748,262 736,278" fill="#FFC857"/>
+    <path d="M736 278v158" stroke="#FFC857" stroke-width="4"/>
+    <!-- progress dots -->
+    <g fill="#FFFFFF" opacity="0.35">
+      <circle cx="600" cy="450" r="4"/><circle cx="645" cy="450" r="4"/><circle cx="690" cy="450" r="4"/><circle cx="825" cy="450" r="4"/><circle cx="870" cy="450" r="4"/>
+    </g>
+    <circle cx="736" cy="450" r="5" fill="#FFC857"/>
+  </g>
+
+  <!-- play button and notes below the panel -->
+  <circle cx="745" cy="548" r="34" fill="#FFC857" fill-opacity="0.16" stroke="#FFC857" stroke-width="5"/>
+  <use href="#play" transform="translate(750 548) scale(1.05)" fill="#FFC857"/>
+  <use href="#note" transform="translate(618 522) scale(1.05)" fill="#FFC857" stroke="#FFC857" opacity="0.85"/>
+  <use href="#note" transform="translate(848 500) scale(0.8)" fill="#7FD1C8" stroke="#7FD1C8" opacity="0.8"/>
+
+  <!-- full-width audio waveform along the bottom -->
+  <path d="M24 665h1152" stroke="#FFFFFF" stroke-width="3" opacity="0.22"/>
+  <g opacity="0.9">
+    <use href="#wbar" transform="translate(48 665) scale(1 0.36)" fill="#FFC857"/>
+    <use href="#wbar" transform="translate(84 665) scale(1 0.58)" fill="#F2784B"/>
+    <use href="#wbar" transform="translate(120 665) scale(1 0.84)" fill="#7FD1C8"/>
+    <use href="#wbar" transform="translate(156 665) scale(1 1.2)" fill="#F2A7C3"/>
+    <use href="#wbar" transform="translate(192 665) scale(1 1.5)" fill="#FFC857"/>
+    <use href="#wbar" transform="translate(228 665) scale(1 0.96)" fill="#F2784B"/>
+    <use href="#wbar" transform="translate(264 665) scale(1 0.64)" fill="#7FD1C8"/>
+    <use href="#wbar" transform="translate(300 665) scale(1 1.1)" fill="#F2A7C3"/>
+    <use href="#wbar" transform="translate(336 665) scale(1 1.68)" fill="#FFC857"/>
+    <use href="#wbar" transform="translate(372 665) scale(1 1.32)" fill="#F2784B"/>
+    <use href="#wbar" transform="translate(408 665) scale(1 0.78)" fill="#7FD1C8"/>
+    <use href="#wbar" transform="translate(444 665) scale(1 0.56)" fill="#F2A7C3"/>
+    <use href="#wbar" transform="translate(480 665) scale(1 0.92)" fill="#FFC857"/>
+    <use href="#wbar" transform="translate(516 665) scale(1 1.4)" fill="#F2784B"/>
+    <use href="#wbar" transform="translate(552 665) scale(1 1.76)" fill="#7FD1C8"/>
+    <use href="#wbar" transform="translate(588 665) scale(1 1.18)" fill="#F2A7C3"/>
+    <use href="#wbar" transform="translate(624 665) scale(1 0.7)" fill="#FFC857"/>
+    <use href="#wbar" transform="translate(660 665) scale(1 0.48)" fill="#F2784B"/>
+    <use href="#wbar" transform="translate(696 665) scale(1 0.86)" fill="#7FD1C8"/>
+    <use href="#wbar" transform="translate(732 665) scale(1 1.28)" fill="#F2A7C3"/>
+    <use href="#wbar" transform="translate(768 665) scale(1 1.58)" fill="#FFC857"/>
+    <use href="#wbar" transform="translate(804 665) scale(1 1.02)" fill="#F2784B"/>
+    <use href="#wbar" transform="translate(840 665) scale(1 0.62)" fill="#7FD1C8"/>
+    <use href="#wbar" transform="translate(876 665) scale(1 0.42)" fill="#F2A7C3"/>
+    <use href="#wbar" transform="translate(912 665) scale(1 0.78)" fill="#FFC857"/>
+    <use href="#wbar" transform="translate(948 665) scale(1 1.12)" fill="#F2784B"/>
+    <use href="#wbar" transform="translate(984 665) scale(1 1.44)" fill="#7FD1C8"/>
+    <use href="#wbar" transform="translate(1020 665) scale(1 0.88)" fill="#F2A7C3"/>
+    <use href="#wbar" transform="translate(1056 665) scale(1 0.54)" fill="#FFC857"/>
+    <use href="#wbar" transform="translate(1092 665) scale(1 0.66)" fill="#F2784B"/>
+    <use href="#wbar" transform="translate(1128 665) scale(1 0.96)" fill="#7FD1C8"/>
+  </g>
+
+  <!-- sparkles -->
+  <use href="#spark" transform="translate(598 142)" fill="#FFC857" opacity="0.9"/>
+  <use href="#spark" transform="translate(918 152) scale(0.7)" fill="#FFFFFF" opacity="0.7"/>
+  <use href="#spark" transform="translate(562 488) scale(0.8)" fill="#F2A7C3" opacity="0.85"/>
+  <use href="#spark" transform="translate(902 522) scale(0.65)" fill="#7FD1C8" opacity="0.8"/>
 </svg>
