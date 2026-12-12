@@ -113,6 +113,9 @@
       left: 0;
       top: 0;
       z-index: 6;
+      /* Full-screen but transparent: don't swallow clicks meant for
+         elements beneath (e.g. the last slide's contact card). */
+      pointer-events: none;
     }
 
     .callout {
@@ -143,6 +146,7 @@
       line-height: 1.5em;
       margin: 0;
       left: -20rem;
+      pointer-events: auto;
     }
 
     .callout.inverted {
@@ -235,6 +239,7 @@
       bottom: 0;
       z-index: 6;
       font-size: 1.4rem;
+      pointer-events: auto;
     }
 
     @media (max-width: 480px) {
