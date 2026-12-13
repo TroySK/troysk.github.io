@@ -571,6 +571,32 @@ body.fonts-loaded {
 .reduced-motion .dial-nav .dial-progress { display: none; }
 .reduced-motion .card { opacity: 1 !important; transform: none !important; }
 .reduced-motion .callout { opacity: 1 !important; }
+/* --- footer links to the text subpages (last slide) --- */
+.site-footer-links {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 7;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-flex-wrap: wrap;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: flex-end;
+}
+.site-footer-links a {
+  font-family: Roboto, Arial, sans-serif;
+  font-size: 0.85rem;
+  color: #12365E;
+  background: rgb(255 255 255 / 0.85);
+  padding: 0.35rem 0.7rem;
+  border-radius: 1rem;
+  box-shadow: 0 0.15rem 0.5rem rgba(11, 36, 63, 0.25);
+}
+.site-footer-links a:hover { background: #fff; text-decoration: underline; }
 /* --- chapter navigation --- */
 /* Futuristic dial menu — adapted from LukyVj's CodePen "Futuristic Dial Button" (xxyEYMJ).
    Closed: a plain disc; the tick flips up/green while auto scroll is
