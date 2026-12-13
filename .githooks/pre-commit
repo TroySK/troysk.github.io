@@ -1,8 +1,9 @@
 #!/bin/bash
 #
 # Pre-commit hook for troysk.github.io (static site; GitHub Pages
-# serves it, config.ru is a legacy local Rack preview). All checks
-# run on the host — this repo has no Docker setup.
+# serves it, config.ru is a legacy local Rack preview). Day-to-day
+# app/test runs use Docker Compose (see AGENTS.md); this hook stays
+# host-side by design so commits stay fast and work without Docker.
 #
 # Adaptation notes (vs. the standard Rails hook):
 #   - Lint: syntax checks only (ruby -c config.ru, node --check on

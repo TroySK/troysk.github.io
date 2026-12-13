@@ -1,0 +1,9 @@
+services:
+  web:
+    build: .
+    ports:
+      - "9292:9292"
+    # Live-mount the working tree for preview/edits; gems live in the
+    # image (/usr/local/bundle), so the mount does not hide them.
+    volumes:
+      - .:/app
