@@ -674,7 +674,12 @@ observer.check('Hii', 10000).then(function() {
     // iOS Safari shows/hides its toolbar — changing the viewport height —
     // in response to scrolling itself. Resync on resize so that doesn't
     // look like a user scroll or strand targetY past the bottom.
-    window.addEventListener('resize', function() { targetY = window.scrollY; settleFrames = 0; });
+    // Cache maxY instead of reading scrollHeight every frame: that read
+    // forces a sync layout against the GSAP writes happening each frame.
+    // The document height only changes with the viewport (the pinned
+    // scene is sized in %), so invalidate on resize.
+    var cachedMaxY = -1;
+    window.addEventListener('resize', function() { targetY = window.scrollY; settleFrames = 0; cachedMaxY = -1; });
     var lastFrame = performance.now();
     var dialScrolling = false;
     function autoScroll(now) {
@@ -684,7 +689,8 @@ observer.check('Hii', 10000).then(function() {
       var dt = Math.min(Math.max((now - lastFrame) / 1000, 0), 0.05);
       lastFrame = now;
       var actualY = window.scrollY;
-      var maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      if (cachedMaxY < 0) cachedMaxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      var maxY = cachedMaxY;
       if (settleFrames > 0) settleFrames--;
       // Any scroll position we didn't cause (scrollbar drag, jump keys,
       // chapter nav, touch momentum) counts as user interaction. The
