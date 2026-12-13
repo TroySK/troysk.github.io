@@ -135,6 +135,23 @@ check(failures, 'og:image file must be 1200x630 JPEG under 300KB') do
     jpeg_dimensions(og_ref) == [1200, 630]
 end
 
+# OG card brand rules: flat pastel ground in the site's navy/orange
+# palette, clean sans type (not the comic display face), and the site
+# name lowercase — "TROYSK.COM" in caps is not the brand.
+og_template = File.read('images/og-template.html')
+check(failures, 'OG template must use lowercase troysk.com, never TROYSK.COM') do
+  og_template.include?('troysk.com') && !og_template.include?('TROYSK.COM')
+end
+check(failures, 'OG template must not use the purple AI-gradient palette') do
+  %w[#1E0F45 #3B1E6E #5B3FA8 #6E56B8].none? { |hex| og_template.upcase.include?(hex) }
+end
+check(failures, 'OG template must use the pastel brand ground (#F6CBD9)') do
+  og_template.upcase.include?('#F6CBD9')
+end
+check(failures, 'OG template must not use the Komika comic face') do
+  !og_template.downcase.include?('komika')
+end
+
 if failures.empty?
   puts 'Invariants passed'
 else
