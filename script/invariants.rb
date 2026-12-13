@@ -64,6 +64,46 @@ index.scan(/(?:src|href)="(\/?[^"#]+)"/).flatten.each do |ref|
 end
 check(failures, "referenced local assets missing: #{missing.uniq.join(', ')}") { missing.empty? }
 
+# --- SEO invariants ---
+
+sitemap = File.read('sitemap.xml')
+
+# Sitemap lists only canonical 200 URLs: no ignored priority/changefreq,
+# and the homepage entry must match the canonical tag exactly.
+check(failures, 'sitemap must not carry ignored priority/changefreq') do
+  !sitemap.include?('<priority>') && !sitemap.include?('<changefreq>')
+end
+check(failures, 'homepage canonical must match the sitemap loc') do
+  canonical = index[/<link rel="canonical" href="([^"]+)"/, 1]
+  canonical && sitemap.include?("<loc>#{canonical}</loc>")
+end
+
+# Homepage <title> should fit a SERP without truncation (~60 chars).
+title = index[/<title>(.*?)<\/title>/m, 1].to_s.gsub('&quot;', '"').gsub('&amp;', '&')
+check(failures, "homepage title too long (#{title.length} chars)") { title.length <= 65 }
+
+# Internal linking: every indexable subpage is linked from the homepage
+# (no orphans reachable only via sitemap).
+%w[/resume.html /12-in-12.html /privacy.html /terms.html].each do |page|
+  check(failures, "homepage must link to #{page}") { index.include?(%(href="#{page}")) }
+end
+
+# No-JS fallback: without JavaScript every slide's content is
+# display:none/opacity:0 by default, so a <noscript> stacked layout
+# must override that (also serves non-rendering crawlers/AI bots).
+check(failures, 'noscript fallback must unhide slides') do
+  index.match?(/<noscript><style>.*\.slide\{[^}]*display:block/m) &&
+    index.match?(/<noscript><style>.*opacity:\s*1\s*!important/m)
+end
+
+# Utility pages carry the same social/OG basics as the main pages.
+%w[privacy.html terms.html].each do |page|
+  html = File.read(page)
+  check(failures, "#{page} must have og:title and og:url") do
+    html.include?('property="og:title"') && html.include?('property="og:url"')
+  end
+end
+
 if failures.empty?
   puts 'Invariants passed'
 else
