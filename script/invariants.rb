@@ -104,6 +104,37 @@ end
   end
 end
 
+# The social preview image is a real 1200x630 OG card (not whatever
+# legacy illustration happened to be lying around): correct dimensions
+# for feed cropping, sane weight, and declared in the metadata.
+check(failures, 'og:image dimensions must be declared 1200x630') do
+  index.include?('<meta property="og:image:width" content="1200">') &&
+    index.include?('<meta property="og:image:height" content="630">')
+end
+
+def jpeg_dimensions(path)
+  data = File.binread(path).bytes
+  return nil unless data[0] == 0xFF && data[1] == 0xD8
+  i = 2
+  while i + 9 < data.length
+    return nil unless data[i] == 0xFF
+    marker = data[i + 1]
+    if (0xC0..0xCF).cover?(marker) && ![0xC4, 0xC8, 0xCC].include?(marker)
+      height = (data[i + 5] << 8) | data[i + 6]
+      width = (data[i + 7] << 8) | data[i + 8]
+      return [width, height]
+    end
+    i += 2 + ((data[i + 2] << 8) | data[i + 3])
+  end
+  nil
+end
+
+og_ref = index[/<meta property="og:image" content="https:\/\/www\.troysk\.com\/([^"]+)"/, 1]
+check(failures, 'og:image file must be 1200x630 JPEG under 300KB') do
+  og_ref && File.exist?(og_ref) && File.size(og_ref) <= 300_000 &&
+    jpeg_dimensions(og_ref) == [1200, 630]
+end
+
 if failures.empty?
   puts 'Invariants passed'
 else
