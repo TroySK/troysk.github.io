@@ -152,6 +152,14 @@ check(failures, 'OG template must not use the Komika comic face') do
   !og_template.downcase.include?('komika')
 end
 
+# The OG card also says who Troy is, not just the pitch: shipping
+# history and the startup background, in his own words.
+check(failures, 'OG template must carry the about line (20+ years, ex-LinkedIn, founding engineer)') do
+  og_template.include?('20+ years shipping products') &&
+    og_template.include?('ex-LinkedIn') &&
+    og_template.include?('founding engineer')
+end
+
 if failures.empty?
   puts 'Invariants passed'
 else
