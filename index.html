@@ -34,8 +34,28 @@
   <meta name="msapplication-TileImage" content="/images/ms-icon-144x144.png">
   <meta name="theme-color" content="#F6D1CB">
   <link rel="preload" as="image" href="/images/troysk_pastel.webp" fetchpriority="high">
-  <script defer src="/javascripts/sentry-browser.js"></script>
-  <script defer src="/javascripts/sentry.js"></script>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="preload" href="/stylesheets/style.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/stylesheets/style.css"></noscript>
+  <link rel="preload" as="font" type="font/woff" href="/fonts/Komika_display-webfont.woff" crossorigin fetchpriority="low">
+  <script>
+    // Non-critical third parties (Sentry, analytics) download after window
+    // load so they don't compete with the animation stack; the queue stubs
+    // at the end of <body> buffer their calls until then.
+    window.addEventListener('load', function() {
+      var load = function(src, onload) {
+        var s = document.createElement('script'); s.src = src;
+        if (onload) s.onload = onload;
+        document.head.appendChild(s);
+      };
+      var idle = window.requestIdleCallback || function(cb) { setTimeout(cb, 300); };
+      idle(function() {
+        load('/javascripts/sentry-browser.js', function() { load('/javascripts/sentry.js'); });
+        load('https://www.googletagmanager.com/gtag/js?id=G-SY1HHRRBYN');
+        load('https://pulse.troysk.com/js/pa-0H-66YStVX767J6eUM_41.js');
+      });
+    });
+  </script>
   <title>Shirsendu &quot;Troy&quot; Karmakar — Interactive Résumé | 12 Products Launched in 2026</title>
   <meta property="og:title" content="Shirsendu &quot;Troy&quot; Karmakar — Interactive Résumé">
   <meta property="og:type" content="profile">
@@ -431,6 +451,7 @@
       src: url('/fonts/Komika_display-webfont.eot?#iefix') format('embedded-opentype'), url('/fonts/Komika_display-webfont.woff') format('woff'), url('/fonts/Komika_display-webfont.ttf') format('truetype'), url('/fonts/Komika_display-webfont.svg#komika_displayregular') format('svg');
       font-weight: normal;
       font-style: normal;
+      font-display: swap;
     }
   </style>
   <script type="application/ld+json">
@@ -1433,21 +1454,21 @@
   <script defer src="//cdnjs.cloudflare.com/ajax/libs/ScrollMagic/2.0.5/plugins/animation.gsap.min.js"></script>
   <script defer src="/javascripts/fontfaceobserver.js"></script>
   <script defer src="/javascripts/main.js"></script>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-SY1HHRRBYN"></script>
+  <!-- Google tag (gtag.js): the library itself loads on window load (see
+       <head>); this stub queues calls in dataLayer until then. -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
     gtag('config', 'G-SY1HHRRBYN');
   </script>
-  <script async src="https://pulse.troysk.com/js/pa-0H-66YStVX767J6eUM_41.js"></script>
   <script>
     window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
     plausible.init()
   </script>
-  <script src="/javascripts/chatwoot-guard.js"></script>
+  <script defer src="/javascripts/chatwoot-guard.js"></script>
   <script>
+  window.addEventListener('load', function() {
   (function(d,t) {
     var BASE_URL="https://sentinel.troysk.com";
     var g=d.createElement(t),s=d.getElementsByTagName(t)[0];
@@ -1466,6 +1487,7 @@
       });
     }
   })(document,"script");
+  });
 </script>
 </body>
 </html>
