@@ -454,6 +454,20 @@
       font-display: swap;
     }
   </style>
+  <noscript><style>
+    /* No JS: the pinned scrollytelling layout never runs, so stack every
+       slide statically with all content visible instead of leaving
+       non-first slides display:none/opacity:0. */
+    .container-perspective { height: auto; overflow: visible; }
+    .container-slides { height: auto; }
+    .slide { display: block !important; height: auto; opacity: 1 !important; position: relative; float: none; margin-bottom: 3rem; overflow: hidden; }
+    .slide > * { position: relative !important; top: auto !important; bottom: auto !important; left: auto !important; right: auto !important; margin: 1rem auto !important; opacity: 1 !important; transform: none !important; }
+    .slide img { height: auto; }
+    .callouts { height: auto; }
+    .callout { float: none; }
+    .contacts { flex-wrap: wrap; }
+    .dial-nav { display: none; }
+  </style></noscript>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",

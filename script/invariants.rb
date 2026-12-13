@@ -92,7 +92,7 @@ end
 # display:none/opacity:0 by default, so a <noscript> stacked layout
 # must override that (also serves non-rendering crawlers/AI bots).
 check(failures, 'noscript fallback must unhide slides') do
-  index.match?(/<noscript><style>.*\.slide\{[^}]*display:block/m) &&
+  index.match?(/<noscript><style>.*\.slide\s*\{[^}]*display:\s*block/m) &&
     index.match?(/<noscript><style>.*opacity:\s*1\s*!important/m)
 end
 
