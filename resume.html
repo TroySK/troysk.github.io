@@ -12,45 +12,136 @@
   <meta property="og:url" content="https://www.troysk.com/resume.html">
   <meta property="og:image" content="https://www.troysk.com/images/troysk-og-1200x630.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#F6D1CB">
+  <meta name="theme-color" content="#F7F5F2">
   <link rel="icon" href="/favicon.ico" type="image/x-icon">
   <style>
-    @font-face {
-      font-family: 'komika_displayregular';
-      src: url('/fonts/Komika_display-webfont.woff') format('woff'), url('/fonts/Komika_display-webfont.ttf') format('truetype');
-      font-weight: normal;
-      font-style: normal;
+    :root {
+      --bg: #F7F5F2;
+      --surface: #FFFFFF;
+      --ink: #1F2A37;
+      --navy: #12365E;
+      --muted: #5B6B7B;
+      --accent: #B44A32;
+      --border: #E5E0D9;
     }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      background: #F6D1CB;
-      color: #12365E;
-      font-family: Roboto, Arial, sans-serif;
-      font-size: 1.05rem;
-      line-height: 1.6;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-size: 1rem;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
-    main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
-    h1, h2, h3 { font-family: 'komika_displayregular', sans-serif; color: #10243e; }
-    h1 { font-size: 2.6rem; margin: 0 0 0.2rem; }
-    h2 { font-size: 1.7rem; margin: 2.6rem 0 0.8rem; border-bottom: 0.2rem solid #12365E; padding-bottom: 0.3rem; }
-    h3 { font-size: 1.15rem; margin: 1.4rem 0 0.3rem; }
-    .subtitle { font-size: 1.3rem; margin: 0 0 1rem; }
-    a { color: #B44A32; font-weight: bold; }
-    .back { display: inline-block; margin-bottom: 1.5rem; background: #fff; border-radius: 2rem; padding: 0.45rem 1.1rem; text-decoration: none; box-shadow: 0 0.4rem 1.2rem rgba(11,36,63,0.22); }
-    .meta { color: #42607f; }
-    .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
-    .project { background: #fff; border-radius: 0.75rem; padding: 1rem 1.1rem; box-shadow: 0 0.5rem 1.2rem rgba(11,36,63,0.14); }
-    .project h3 { margin-top: 0; }
-    .project p { margin: 0; font-size: 0.95rem; }
-    .month { display: inline-block; background: #12365E; color: #fff; border-radius: 1rem; padding: 0.1rem 0.7rem; font-size: 0.8rem; margin-bottom: 0.5rem; font-family: 'komika_displayregular', sans-serif; }
-    ul { margin: 0.3rem 0 0.8rem; padding-left: 1.3rem; }
-    li { margin-bottom: 0.25rem; }
-    .role { color: #42607f; font-size: 0.95rem; margin: 0 0 0.3rem; }
-    .stack { color: #42607f; font-size: 0.9rem; }
-    .cta { background: #12365E; color: #fff; border-radius: 0.9rem; padding: 1.2rem 1.4rem; margin-top: 2.5rem; }
-    .cta a { color: #FFD97A; }
-    @media (max-width: 600px) { .projects { grid-template-columns: 1fr; } }
-    @media print { body { background: #fff; } .back { display: none; } .project, .cta { box-shadow: none; border: 1px solid #ccc; } }
+    main { max-width: 50rem; margin: 0 auto; padding: 3.5rem 1.5rem 4.5rem; }
+    h1, h2, h3 {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--navy);
+    }
+    h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin: 0 0 0.4rem;
+    }
+    h2 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin: 3rem 0 1.25rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--border);
+    }
+    h3 {
+      font-size: 1.1rem;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+      line-height: 1.4;
+      margin: 1.75rem 0 0.25rem;
+    }
+    p { margin: 0 0 1rem; }
+    a {
+      color: var(--accent);
+      font-weight: 500;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 2px;
+    }
+    a:hover { color: var(--navy); }
+    .subtitle {
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: #33475B;
+      margin: 0 0 0.9rem;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 0.93rem;
+      line-height: 1.8;
+      padding-bottom: 1.6rem;
+      border-bottom: 1px solid var(--border);
+      margin: 0;
+    }
+    .back {
+      display: inline-block;
+      margin-bottom: 2rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .back:hover { color: var(--accent); text-decoration: underline; }
+    .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .project {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 1.1rem 1.25rem;
+      box-shadow: 0 1px 2px rgba(18, 54, 94, 0.04);
+      break-inside: avoid;
+    }
+    .project h3 { margin: 0; }
+    .project h3 a { color: var(--navy); font-weight: 700; text-decoration: none; }
+    .project h3 a:hover { color: var(--accent); text-decoration: underline; }
+    .project p { margin: 0.35rem 0 0; font-size: 0.92rem; line-height: 1.55; color: #445465; }
+    .month {
+      display: block;
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+    }
+    ul { margin: 0.5rem 0 1rem; padding-left: 1.25rem; }
+    li { margin-bottom: 0.35rem; }
+    .role { color: var(--muted); font-size: 0.88rem; font-weight: 500; margin: 0 0 0.55rem; }
+    .stack { color: var(--muted); font-size: 0.88rem; margin: 0.35rem 0 0; }
+    .cta {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-radius: 0.5rem;
+      padding: 1.25rem 1.5rem;
+      margin-top: 3rem;
+    }
+    .cta p { margin: 0; font-size: 0.95rem; }
+    .cta a { color: #FFD97A; font-weight: 600; }
+    .cta a:hover { color: #FFFFFF; }
+    @media (max-width: 640px) {
+      main { padding: 2rem 1.1rem 3rem; }
+      h1 { font-size: 2rem; }
+      .projects { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { background: #FFFFFF; color: #000000; }
+      main { max-width: none; padding: 0; }
+      .back { display: none; }
+      .project, .cta { box-shadow: none; }
+      .project { border-color: #CCCCCC; }
+      a { color: #000000; }
+    }
   </style>
 </head>
 <body>

@@ -160,6 +160,19 @@ check(failures, 'OG template must carry the about line (20+ years, ex-LinkedIn, 
     og_template.include?('founding engineer')
 end
 
+# resume.html is the printable text résumé: keep it sober and readable
+# with a system sans stack instead of the comic display face.
+resume_page = File.read('resume.html')
+check(failures, 'resume.html must not use the Komika comic face') do
+  !resume_page.downcase.include?('komika')
+end
+check(failures, 'resume.html must use a system sans-serif stack') do
+  resume_page.include?('-apple-system') && resume_page.include?('BlinkMacSystemFont')
+end
+check(failures, 'resume.html must cap line length for readability') do
+  resume_page.match?(/main\s*\{[^}]*max-width:\s*\d+rem/)
+end
+
 if failures.empty?
   puts 'Invariants passed'
 else
